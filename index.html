@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parlons: French to CLB 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Noto+Sans+Gurmukhi:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1330);--ink:light-dark(#0e1a3a,#eef2fc);--mut:light-dark(#4d5a7a,#a9b4d3);
+--blue:#1f45a8;--blue2:light-dark(#e9effc,#14224d);--line:light-dark(#d9e0f0,#26346a);
+--red:#e0322b;--redt:light-dark(#fde9e7,#3b1416);--ok:light-dark(#0c7a4a,#4fd39a);--okt:light-dark(#e3f6ec,#0f2e22);
+--card:light-dark(#f6f8fd,#101b42);--head:#1f45a8;--headink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Noto Sans Gurmukhi",system-ui,sans-serif;overflow-x:clip}
+:lang(pa),.pa{font-family:"Noto Sans Gurmukhi",Figtree,system-ui,sans-serif}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+header{background:var(--head);color:var(--headink)}
+.bar{max-width:1240px;margin:0 auto;padding:14px 16px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.brand span{opacity:.85;font-size:14px}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.seg button{background:none;border:0;color:#fff;font:inherit;font-weight:700;padding:8px 14px;border-radius:999px;min-height:40px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--blue)}
+header select{font:inherit;font-weight:700;font-size:16px;border-radius:999px;border:0;padding:8px 12px;min-height:40px;background:#fff;color:var(--blue)}
+header label{font-size:14px;opacity:.9}
+nav{max-width:1240px;margin:0 auto;padding:10px 16px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:700;padding:10px 14px 12px;border-radius:12px 12px 0 0;opacity:.85}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:1240px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:4px 0 10px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:22px;margin:30px 0 12px;line-height:1.2}
+h3{font-size:18px;margin:0 0 8px}
+p{margin:0 0 10px}
+.mut{color:var(--mut)}.small{font-size:14px}
+.kick{font-weight:700;color:var(--red);margin:0}
+button,.btn{font:inherit;font-weight:700;min-height:44px;padding:9px 16px;border-radius:12px;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+button.ghost,.btn.ghost{background:transparent;color:light-dark(var(--blue),#9fb7ff);border-color:var(--line)}
+button.rec{background:var(--red);border-color:var(--red)}
+button.rec.on{animation:pulse 1.2s infinite}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(224,50,43,.25)}}
+@media(prefers-reduced-motion:reduce){button.rec.on{animation:none}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.hero{display:grid;gap:20px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);background:var(--blue2);border-radius:24px;padding:24px;align-items:center}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;font-weight:700;color:var(--ink);min-height:40px}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tasks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.tasks li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tick{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;justify-content:center;background:transparent;border:2px solid var(--line);color:var(--ok)}
+.tick.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.bars{display:grid;gap:12px}
+.brow{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center}
+.track{position:relative;height:16px;background:var(--line);border-radius:999px;overflow:visible}
+.fill{height:100%;border-radius:999px}
+.goal{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--ink);left:80%}
+.parts{display:flex;gap:6px;margin:8px 0}
+.parts i{flex:1;height:6px;border-radius:6px;background:var(--line)}.parts i.on{background:var(--ok)}
+.fr{font-size:19px;font-weight:600}
+.item{border-top:1px solid var(--line);padding:16px 0}
+.item:first-child{border-top:0;padding-top:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opts button{background:var(--bg);color:var(--ink);border-color:var(--line)}
+.opts button.right{background:var(--okt);border-color:var(--ok);color:var(--ok)}
+.opts button.bad{background:var(--redt);border-color:var(--red);color:var(--red)}
+textarea,input[type=date],select.f{font:inherit;font-size:16px;width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.fb{margin-top:12px;border-radius:16px;border:2px solid var(--blue);padding:16px;background:var(--bg)}
+.scores{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.sc{background:var(--blue2);border-radius:12px;padding:8px 12px;min-width:110px}
+.sc b{display:block;font-size:24px;line-height:1.1}
+.mis{list-style:none;padding:0;margin:8px 0;display:grid;gap:8px}
+.mis li{border-left:4px solid var(--red);background:var(--card);padding:10px 12px;border-radius:0 12px 12px 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--redt);color:var(--red);margin-right:6px}
+s{color:var(--red)}ins{color:var(--ok);text-decoration:none;font-weight:700}
+.diff span.miss{background:var(--redt);color:var(--red);border-radius:4px;padding:0 2px}
+.note{background:var(--blue2);border-radius:12px;padding:10px 14px;font-size:15px}
+.chat{display:grid;gap:10px;margin:14px 0}
+.msg{max-width:min(620px,92%);padding:12px 14px;border-radius:16px}
+.msg.t{background:var(--blue2);justify-self:start;border-bottom-left-radius:4px}
+.msg.me{background:var(--blue);color:#fff;justify-self:end;border-bottom-right-radius:4px}
+.msg.me .fbx{color:var(--ink)}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+.vocab td:first-child{font-weight:700}
+.big{font-size:40px;font-weight:800;line-height:1}
+.ring{display:grid;place-items:center;text-align:center}
+.live{color:var(--mut);font-style:italic;min-height:1.5em}
+.icon{width:18px;height:18px;flex:none}
+.wk{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.wk.cur{background:var(--blue2);border-radius:10px;padding:10px}
+.modal{position:fixed;inset:0;background:rgba(5,10,30,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.modal .card{max-width:420px;background:var(--bg)}
+svg text{fill:var(--ink);font:13px Figtree,sans-serif}
+.hide{display:none!important}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.brow{grid-template-columns:6em minmax(0,1fr) 2.8em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><b>Parlons</b><span id="tagline">French practice to CLB 5</span></div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Language">
+        <button id="lang-en" data-act="ui" data-v="en" aria-pressed="true">English</button>
+        <button id="lang-pa" data-act="ui" data-v="pa" aria-pressed="false" class="pa">ਪੰਜਾਬੀ</button>
+      </div>
+      <label for="lvl" id="lvl-l">My level</label>
+      <select id="lvl"><option>A1</option><option>A2</option><option>B1</option><option>B2</option><option>C1</option></select>
+    </div>
+  </div>
+  <nav id="nav" aria-label="Sections"></nav>
+</header>
+<main id="view"><p>Loading your French practice…</p></main>
+<div id="modal"></div>
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dstr(new Date());
+const parseD=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const daysBetween=(a,b)=>Math.round((parseD(b)-parseD(a))/864e5);
+const SPK='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const MIC='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+const CHECK='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+
+/* ---------- interface text ---------- */
+const I18N={
+en:{settings:"Settings",aiOff:"The AI tutor is off until you add an AI key. Auto-checked exercises still work and your progress is saved.",
+setAI:"AI tutor",setAIhelp:"The tutor uses your own key, so it never uses your Claude plan. Your key stays in this browser and is sent only to the provider you choose.",
+pGem:"Google Gemini (free)",pGemHelp:"Free within Google's daily limits, no card needed. Google may use free-tier requests to improve its products, so don't type private details into exercises.",
+pCl:"Claude API key",pClHelp:"Paid per use from your Anthropic Console balance, separate from your Claude plan. Best feedback quality.",
+gemSteps:"Open Google AI Studio, sign in with a Google account, press Create API key, and paste the key here.",clSteps:"In the Claude Console, add a little credit, create an API key, and paste it here.",
+getKey:"Get a key",keyLbl:"API key",saveTest:"Save and test",testing:"Testing…",okKey:"Working. The tutor is on.",badKey:"That didn't work:",model:"Model",
+mOpus:"Claude Opus 5.5: best feedback, about 3 to 4 cents per check",mSon:"Claude Sonnet 5.5: very good, about 2 cents per check",mHai:"Claude Haiku 5.5: cheapest, well under 1 cent per check",
+costNote:"Cost estimates are approximate. A typical day of practice is 20 to 40 checks.",removeKey:"Remove key",
+accent:"French accent for listening and speech recognition",acCA:"Canadian French",acFR:"France French",
+backup:"Backup",backupHelp:"Progress is saved in this browser only. Download a backup now and then, and restore it on another device.",dl:"Download backup",restore:"Restore from backup",restored:"Backup restored.",badFile:"That file isn't a Parlons backup.",
+noSR:"This browser has no speech recognition. Use Chrome on a computer or Android, or Safari on iPhone.",tagline:"French practice to CLB 5",level:"My level",
+today:"Today",learn:"Lessons",speak:"Speaking",listen:"Listening",read:"Reading",write:"Writing",tutor:"Tutor",progress:"Progress",
+week:"Week {w} of 12",day:"day {d}",planOver:"Your 12-week plan is finished. Keep practising your weakest skills.",notStarted:"Your plan starts on {d}.",
+todayTasks:"Today's practice",about:"about {m} minutes",thisWeek:"This week's lessons",fullPlan:"The full 12-week plan",startDate:"Plan start date",
+planNote:"Going from basic French to CLB 5 in 12 weeks is ambitious but possible with 60 to 90 minutes every day, most of it speaking and listening. If your readiness is still under 60 in week 10, think about booking your test a few weeks later.",
+targets:"CLB 5 score targets",targetsNote:"From the official IRCC equivalency chart. Check it again before you book.",
+resources:"Free resources",go:"Start",open:"Open",unit:"Lesson",units:"Lessons at level {l}",vocab:"Key words and phrases",grammar:"Grammar point",examples:"Examples",
+practise:"Practise this lesson",partsDone:"{n} of 4 parts done",chooseUnit:"Lesson",
+play:"Listen",slow:"Slow",showText:"Show text",hideText:"Hide text",correct:"Correct!",wrongAns:"Not quite. The answer is: {a}",
+speakBtn:"Speak",stopBtn:"Stop",micHint:"Press Speak and talk in French, or type your answer. Leave words the app misheard as they are: they help the tutor find pronunciation problems.",
+noMic:"Speech input isn't available in this view, so type your answer. Read it aloud as you type to keep practising speaking.",
+readAloud:"Read aloud",readAloudHelp:"Listen to the model, then read the sentence aloud.",respond:"Spoken response",respondHelp:"Answer out loud for 1 to 2 minutes. Speak, don't read.",
+check:"Check",getFb:"Get feedback",yourAnswer:"Your answer",words:"words",seconds:"seconds",
+heard:"What the app heard",matched:"Words matched: {p}%",missed:"Red words were missing or heard differently. Practise those sounds.",
+newEx:"New AI exercise",making:"Creating a new exercise…",thinking:"Your tutor is reading your answer…",
+aiErr:"The tutor couldn't answer just now. Please try again in a moment.",
+score:"Score",pron:"Pronunciation",flu:"Fluency",acc:"Accuracy",est:"Estimated level",corrected:"Corrected version",mistakesH:"Mistakes to fix",tips:"How to improve",
+pronNote:"Pronunciation is judged from what the speech recognizer heard, so use it as a guide.",noMistakes:"No mistakes found. Bien joué!",
+fbLang:"Show feedback in",examTasks:"Exam-style speaking tasks",examNote:"These follow the TEF Canada and TCF Canada speaking formats. Do each one at least once from week 9.",
+withTutor:"Practise with tutor",timer:"Time",writeHelp:"Aim for at least {n} words.",submit:"Check my writing",
+explainWords:"Explain hard words",aiTask:"AI exercise",
+scen:"Choose a conversation",send:"Send",typeMsg:"Write or speak in French…",translation:"Translation",corrN:"{n} corrections",
+autoPlay:"Read tutor replies aloud",newChat:"Restart",tutorIntro:"Your tutor plays a role and keeps the conversation going. Each of your messages gets corrections. You can also ask a question about French in English or Punjabi.",
+readiness:"CLB 5 readiness",readinessNote:"An estimate from your scores and practice volume, weighted by level. The line at 80 means on track for CLB 5. Confirm with a practice TEF or TCF test.",
+overall:"Overall",lessonsDone:"Lessons completed",attempts:"Exercises done",avg7:"Average score, last 7 days",streak:"Day streak",
+trend:"Score trend, last 4 weeks",noData:"No scores yet. Do a few exercises and your trend appears here.",
+recurring:"Recurring mistakes",recent:"Latest mistakes",focus:"Focus next",reset:"Reset all progress",
+resetQ:"This deletes all your scores, lessons and mistakes. It can't be undone.",yes:"Yes, reset",cancel:"Cancel",
+saved:"Progress saved to your account",savedLocal:"Progress saved in this browser",estCLB:"Estimated CLB",
+sk_speak:"Speaking",sk_listen:"Listening",sk_read:"Reading",sk_write:"Writing",
+ty_grammar:"Grammar",ty_vocabulary:"Vocabulary",ty_spelling:"Spelling",ty_pronunciation:"Pronunciation",ty_structure:"Sentence structure",
+byLevel:"Lessons by level",markDone:"Mark done",doneLbl:"Done",weakSkill:"Weakest skill: {s}",weakMis:"Most frequent mistake: {m}",
+mkNone:"Complete a few exercises and the app will point out your weak areas."},
+pa:{settings:"ਸੈਟਿੰਗਾਂ",aiOff:"AI ਕੁੰਜੀ ਜੋੜਨ ਤੱਕ AI ਟਿਊਟਰ ਬੰਦ ਹੈ। ਆਪਣੇ-ਆਪ ਜਾਂਚੀਆਂ ਜਾਣ ਵਾਲੀਆਂ ਕਸਰਤਾਂ ਚੱਲਦੀਆਂ ਹਨ ਅਤੇ ਤੁਹਾਡੀ ਤਰੱਕੀ ਸੁਰੱਖਿਅਤ ਹੁੰਦੀ ਹੈ।",
+setAI:"AI ਟਿਊਟਰ",setAIhelp:"ਟਿਊਟਰ ਤੁਹਾਡੀ ਆਪਣੀ ਕੁੰਜੀ ਵਰਤਦਾ ਹੈ, ਇਸ ਲਈ ਇਹ ਕਦੇ ਵੀ ਤੁਹਾਡਾ Claude ਪਲਾਨ ਨਹੀਂ ਵਰਤਦਾ। ਤੁਹਾਡੀ ਕੁੰਜੀ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੀ ਹੈ ਅਤੇ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਚੁਣੇ ਪ੍ਰਦਾਤਾ ਨੂੰ ਭੇਜੀ ਜਾਂਦੀ ਹੈ।",
+pGem:"Google Gemini (ਮੁਫ਼ਤ)",pGemHelp:"Google ਦੀਆਂ ਰੋਜ਼ਾਨਾ ਹੱਦਾਂ ਵਿੱਚ ਮੁਫ਼ਤ, ਕਾਰਡ ਦੀ ਲੋੜ ਨਹੀਂ। Google ਮੁਫ਼ਤ ਵਰਤੋਂ ਨੂੰ ਆਪਣੇ ਉਤਪਾਦ ਸੁਧਾਰਨ ਲਈ ਵਰਤ ਸਕਦਾ ਹੈ, ਇਸ ਲਈ ਕਸਰਤਾਂ ਵਿੱਚ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਨਾ ਲਿਖੋ।",
+pCl:"Claude API ਕੁੰਜੀ",pClHelp:"ਤੁਹਾਡੇ Anthropic Console ਬੈਲੈਂਸ ਤੋਂ ਵਰਤੋਂ ਮੁਤਾਬਕ ਭੁਗਤਾਨ, ਤੁਹਾਡੇ Claude ਪਲਾਨ ਤੋਂ ਵੱਖਰਾ। ਸਭ ਤੋਂ ਵਧੀਆ ਫੀਡਬੈਕ।",
+gemSteps:"Google AI Studio ਖੋਲ੍ਹੋ, Google ਖਾਤੇ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ, Create API key ਦਬਾਓ, ਅਤੇ ਕੁੰਜੀ ਇੱਥੇ ਪੇਸਟ ਕਰੋ।",clSteps:"Claude Console ਵਿੱਚ ਥੋੜ੍ਹਾ ਕ੍ਰੈਡਿਟ ਪਾਓ, API ਕੁੰਜੀ ਬਣਾਓ, ਅਤੇ ਇੱਥੇ ਪੇਸਟ ਕਰੋ।",
+getKey:"ਕੁੰਜੀ ਲਓ",keyLbl:"API ਕੁੰਜੀ",saveTest:"ਸੰਭਾਲੋ ਅਤੇ ਜਾਂਚੋ",testing:"ਜਾਂਚ ਹੋ ਰਹੀ ਹੈ…",okKey:"ਚੱਲ ਰਿਹਾ ਹੈ। ਟਿਊਟਰ ਚਾਲੂ ਹੈ।",badKey:"ਇਹ ਨਹੀਂ ਚੱਲਿਆ:",model:"ਮਾਡਲ",
+mOpus:"Claude Opus 5.5: ਸਭ ਤੋਂ ਵਧੀਆ ਫੀਡਬੈਕ, ਹਰ ਜਾਂਚ ਲਗਭਗ 3 ਤੋਂ 4 ਸੈਂਟ",mSon:"Claude Sonnet 5.5: ਬਹੁਤ ਵਧੀਆ, ਹਰ ਜਾਂਚ ਲਗਭਗ 2 ਸੈਂਟ",mHai:"Claude Haiku 5.5: ਸਭ ਤੋਂ ਸਸਤਾ, ਹਰ ਜਾਂਚ 1 ਸੈਂਟ ਤੋਂ ਕਾਫ਼ੀ ਘੱਟ",
+costNote:"ਖਰਚੇ ਦੇ ਅੰਦਾਜ਼ੇ ਲਗਭਗ ਹਨ। ਆਮ ਅਭਿਆਸ ਵਾਲੇ ਦਿਨ 20 ਤੋਂ 40 ਜਾਂਚਾਂ ਹੁੰਦੀਆਂ ਹਨ।",removeKey:"ਕੁੰਜੀ ਹਟਾਓ",
+accent:"ਸੁਣਨ ਅਤੇ ਬੋਲ ਕੇ ਲਿਖਣ ਲਈ ਫ੍ਰੈਂਚ ਲਹਿਜਾ",acCA:"ਕੈਨੇਡੀਅਨ ਫ੍ਰੈਂਚ",acFR:"ਫਰਾਂਸ ਦੀ ਫ੍ਰੈਂਚ",
+backup:"ਬੈਕਅੱਪ",backupHelp:"ਤਰੱਕੀ ਸਿਰਫ਼ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੁਰੱਖਿਅਤ ਹੁੰਦੀ ਹੈ। ਕਦੇ-ਕਦੇ ਬੈਕਅੱਪ ਡਾਊਨਲੋਡ ਕਰੋ, ਅਤੇ ਦੂਜੇ ਡਿਵਾਈਸ 'ਤੇ ਵਾਪਸ ਲਿਆਓ।",dl:"ਬੈਕਅੱਪ ਡਾਊਨਲੋਡ ਕਰੋ",restore:"ਬੈਕਅੱਪ ਤੋਂ ਵਾਪਸ ਲਿਆਓ",restored:"ਬੈਕਅੱਪ ਵਾਪਸ ਆ ਗਿਆ।",badFile:"ਇਹ ਫਾਈਲ Parlons ਬੈਕਅੱਪ ਨਹੀਂ ਹੈ।",
+noSR:"ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਬੋਲ ਕੇ ਲਿਖਣ ਦੀ ਸਹੂਲਤ ਨਹੀਂ ਹੈ। ਕੰਪਿਊਟਰ ਜਾਂ Android 'ਤੇ Chrome, ਜਾਂ iPhone 'ਤੇ Safari ਵਰਤੋ।",tagline:"CLB 5 ਤੱਕ ਫ੍ਰੈਂਚ ਅਭਿਆਸ",level:"ਮੇਰਾ ਪੱਧਰ",
+today:"ਅੱਜ",learn:"ਪਾਠ",speak:"ਬੋਲਣਾ",listen:"ਸੁਣਨਾ",read:"ਪੜ੍ਹਨਾ",write:"ਲਿਖਣਾ",tutor:"ਟਿਊਟਰ",progress:"ਤਰੱਕੀ",
+week:"ਹਫ਼ਤਾ {w} / 12",day:"ਦਿਨ {d}",planOver:"ਤੁਹਾਡੀ 12 ਹਫ਼ਤਿਆਂ ਦੀ ਯੋਜਨਾ ਪੂਰੀ ਹੋ ਗਈ ਹੈ। ਆਪਣੇ ਕਮਜ਼ੋਰ ਹੁਨਰਾਂ ਦਾ ਅਭਿਆਸ ਜਾਰੀ ਰੱਖੋ।",notStarted:"ਤੁਹਾਡੀ ਯੋਜਨਾ {d} ਨੂੰ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ।",
+todayTasks:"ਅੱਜ ਦਾ ਅਭਿਆਸ",about:"ਲਗਭਗ {m} ਮਿੰਟ",thisWeek:"ਇਸ ਹਫ਼ਤੇ ਦੇ ਪਾਠ",fullPlan:"ਪੂਰੀ 12 ਹਫ਼ਤਿਆਂ ਦੀ ਯੋਜਨਾ",startDate:"ਯੋਜਨਾ ਸ਼ੁਰੂ ਹੋਣ ਦੀ ਤਾਰੀਖ",
+planNote:"ਮੁੱਢਲੀ ਫ੍ਰੈਂਚ ਤੋਂ 12 ਹਫ਼ਤਿਆਂ ਵਿੱਚ CLB 5 ਤੱਕ ਪਹੁੰਚਣਾ ਔਖਾ ਹੈ ਪਰ ਹਰ ਰੋਜ਼ 60 ਤੋਂ 90 ਮਿੰਟ ਅਭਿਆਸ ਨਾਲ ਸੰਭਵ ਹੈ, ਜ਼ਿਆਦਾਤਰ ਬੋਲਣਾ ਅਤੇ ਸੁਣਨਾ। ਜੇ 10ਵੇਂ ਹਫ਼ਤੇ ਤੱਕ ਤੁਹਾਡੀ ਤਿਆਰੀ 60 ਤੋਂ ਘੱਟ ਹੈ, ਤਾਂ ਟੈਸਟ ਕੁਝ ਹਫ਼ਤੇ ਬਾਅਦ ਬੁੱਕ ਕਰਨ ਬਾਰੇ ਸੋਚੋ।",
+targets:"CLB 5 ਲਈ ਲੋੜੀਂਦੇ ਅੰਕ",targetsNote:"IRCC ਦੇ ਅਧਿਕਾਰਤ ਚਾਰਟ ਤੋਂ। ਟੈਸਟ ਬੁੱਕ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਦੁਬਾਰਾ ਜਾਂਚੋ।",
+resources:"ਮੁਫ਼ਤ ਸਰੋਤ",go:"ਸ਼ੁਰੂ ਕਰੋ",open:"ਖੋਲ੍ਹੋ",unit:"ਪਾਠ",units:"ਪੱਧਰ {l} ਦੇ ਪਾਠ",vocab:"ਮੁੱਖ ਸ਼ਬਦ ਅਤੇ ਵਾਕਾਂਸ਼",grammar:"ਵਿਆਕਰਨ",examples:"ਉਦਾਹਰਨਾਂ",
+practise:"ਇਸ ਪਾਠ ਦਾ ਅਭਿਆਸ ਕਰੋ",partsDone:"4 ਵਿੱਚੋਂ {n} ਹਿੱਸੇ ਪੂਰੇ",chooseUnit:"ਪਾਠ",
+play:"ਸੁਣੋ",slow:"ਹੌਲੀ",showText:"ਲਿਖਤ ਦਿਖਾਓ",hideText:"ਲਿਖਤ ਲੁਕਾਓ",correct:"ਸਹੀ!",wrongAns:"ਬਿਲਕੁਲ ਨਹੀਂ। ਸਹੀ ਜਵਾਬ: {a}",
+speakBtn:"ਬੋਲੋ",stopBtn:"ਰੋਕੋ",micHint:"'ਬੋਲੋ' ਦਬਾਓ ਅਤੇ ਫ੍ਰੈਂਚ ਵਿੱਚ ਬੋਲੋ, ਜਾਂ ਜਵਾਬ ਟਾਈਪ ਕਰੋ। ਐਪ ਵੱਲੋਂ ਗਲਤ ਸੁਣੇ ਸ਼ਬਦਾਂ ਨੂੰ ਨਾ ਬਦਲੋ: ਉਹ ਟਿਊਟਰ ਨੂੰ ਉਚਾਰਨ ਦੀਆਂ ਸਮੱਸਿਆਵਾਂ ਲੱਭਣ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਨ।",
+noMic:"ਇੱਥੇ ਬੋਲ ਕੇ ਲਿਖਣ ਦੀ ਸਹੂਲਤ ਨਹੀਂ ਹੈ, ਇਸ ਲਈ ਜਵਾਬ ਟਾਈਪ ਕਰੋ। ਬੋਲਣ ਦਾ ਅਭਿਆਸ ਜਾਰੀ ਰੱਖਣ ਲਈ ਟਾਈਪ ਕਰਦੇ ਹੋਏ ਉੱਚੀ ਬੋਲੋ।",
+readAloud:"ਉੱਚੀ ਪੜ੍ਹੋ",readAloudHelp:"ਪਹਿਲਾਂ ਨਮੂਨਾ ਸੁਣੋ, ਫਿਰ ਵਾਕ ਉੱਚੀ ਪੜ੍ਹੋ।",respond:"ਬੋਲ ਕੇ ਜਵਾਬ",respondHelp:"1 ਤੋਂ 2 ਮਿੰਟ ਉੱਚੀ ਜਵਾਬ ਦਿਓ। ਪੜ੍ਹੋ ਨਹੀਂ, ਬੋਲੋ।",
+check:"ਜਾਂਚੋ",getFb:"ਫੀਡਬੈਕ ਲਓ",yourAnswer:"ਤੁਹਾਡਾ ਜਵਾਬ",words:"ਸ਼ਬਦ",seconds:"ਸਕਿੰਟ",
+heard:"ਐਪ ਨੇ ਕੀ ਸੁਣਿਆ",matched:"ਮੇਲ ਖਾਂਦੇ ਸ਼ਬਦ: {p}%",missed:"ਲਾਲ ਸ਼ਬਦ ਛੁੱਟ ਗਏ ਜਾਂ ਵੱਖਰੇ ਸੁਣੇ ਗਏ। ਉਹਨਾਂ ਆਵਾਜ਼ਾਂ ਦਾ ਅਭਿਆਸ ਕਰੋ।",
+newEx:"ਨਵੀਂ AI ਕਸਰਤ",making:"ਨਵੀਂ ਕਸਰਤ ਬਣ ਰਹੀ ਹੈ…",thinking:"ਤੁਹਾਡਾ ਟਿਊਟਰ ਜਵਾਬ ਪੜ੍ਹ ਰਿਹਾ ਹੈ…",
+aiErr:"ਟਿਊਟਰ ਹੁਣੇ ਜਵਾਬ ਨਹੀਂ ਦੇ ਸਕਿਆ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+score:"ਅੰਕ",pron:"ਉਚਾਰਨ",flu:"ਰਵਾਨਗੀ",acc:"ਸ਼ੁੱਧਤਾ",est:"ਅੰਦਾਜ਼ਨ ਪੱਧਰ",corrected:"ਸੁਧਾਰਿਆ ਹੋਇਆ ਰੂਪ",mistakesH:"ਠੀਕ ਕਰਨ ਵਾਲੀਆਂ ਗਲਤੀਆਂ",tips:"ਸੁਧਾਰ ਕਿਵੇਂ ਕਰੀਏ",
+pronNote:"ਉਚਾਰਨ ਦਾ ਅੰਦਾਜ਼ਾ ਇਸ ਗੱਲ ਤੋਂ ਲਗਾਇਆ ਜਾਂਦਾ ਹੈ ਕਿ ਸਪੀਚ ਰਿਕੋਗਨਾਈਜ਼ਰ ਨੇ ਕੀ ਸੁਣਿਆ, ਇਸ ਲਈ ਇਸਨੂੰ ਮਾਰਗਦਰਸ਼ਨ ਵਜੋਂ ਵਰਤੋ।",noMistakes:"ਕੋਈ ਗਲਤੀ ਨਹੀਂ ਮਿਲੀ। Bien joué!",
+fbLang:"ਫੀਡਬੈਕ ਦੀ ਭਾਸ਼ਾ",examTasks:"ਪ੍ਰੀਖਿਆ ਵਰਗੇ ਬੋਲਣ ਦੇ ਕੰਮ",examNote:"ਇਹ TEF Canada ਅਤੇ TCF Canada ਦੇ ਬੋਲਣ ਵਾਲੇ ਹਿੱਸੇ ਵਾਂਗ ਹਨ। 9ਵੇਂ ਹਫ਼ਤੇ ਤੋਂ ਹਰ ਇੱਕ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਵਾਰ ਕਰੋ।",
+withTutor:"ਟਿਊਟਰ ਨਾਲ ਅਭਿਆਸ",timer:"ਸਮਾਂ",writeHelp:"ਘੱਟੋ-ਘੱਟ {n} ਸ਼ਬਦ ਲਿਖਣ ਦੀ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",submit:"ਮੇਰੀ ਲਿਖਤ ਜਾਂਚੋ",
+explainWords:"ਔਖੇ ਸ਼ਬਦ ਸਮਝਾਓ",aiTask:"AI ਕਸਰਤ",
+scen:"ਗੱਲਬਾਤ ਚੁਣੋ",send:"ਭੇਜੋ",typeMsg:"ਫ੍ਰੈਂਚ ਵਿੱਚ ਲਿਖੋ ਜਾਂ ਬੋਲੋ…",translation:"ਅਨੁਵਾਦ",corrN:"{n} ਸੁਧਾਰ",
+autoPlay:"ਟਿਊਟਰ ਦੇ ਜਵਾਬ ਉੱਚੀ ਸੁਣਾਓ",newChat:"ਦੁਬਾਰਾ ਸ਼ੁਰੂ",tutorIntro:"ਤੁਹਾਡਾ ਟਿਊਟਰ ਇੱਕ ਕਿਰਦਾਰ ਨਿਭਾਉਂਦਾ ਹੈ ਅਤੇ ਗੱਲਬਾਤ ਜਾਰੀ ਰੱਖਦਾ ਹੈ। ਤੁਹਾਡੇ ਹਰ ਸੁਨੇਹੇ ਦੇ ਸੁਧਾਰ ਮਿਲਦੇ ਹਨ। ਤੁਸੀਂ ਅੰਗਰੇਜ਼ੀ ਜਾਂ ਪੰਜਾਬੀ ਵਿੱਚ ਫ੍ਰੈਂਚ ਬਾਰੇ ਸਵਾਲ ਵੀ ਪੁੱਛ ਸਕਦੇ ਹੋ।",
+readiness:"CLB 5 ਲਈ ਤਿਆਰੀ",readinessNote:"ਤੁਹਾਡੇ ਅੰਕਾਂ ਅਤੇ ਅਭਿਆਸ ਦੀ ਮਾਤਰਾ ਤੋਂ ਲਗਾਇਆ ਅੰਦਾਜ਼ਾ, ਪੱਧਰ ਮੁਤਾਬਕ। 80 ਵਾਲੀ ਲਕੀਰ ਦਾ ਮਤਲਬ ਹੈ CLB 5 ਵੱਲ ਸਹੀ ਰਾਹ। ਅਭਿਆਸ TEF ਜਾਂ TCF ਟੈਸਟ ਨਾਲ ਪੱਕਾ ਕਰੋ।",
+overall:"ਕੁੱਲ",lessonsDone:"ਪੂਰੇ ਹੋਏ ਪਾਠ",attempts:"ਕੀਤੀਆਂ ਕਸਰਤਾਂ",avg7:"ਪਿਛਲੇ 7 ਦਿਨਾਂ ਦੀ ਔਸਤ",streak:"ਲਗਾਤਾਰ ਦਿਨ",
+trend:"ਅੰਕਾਂ ਦਾ ਰੁਝਾਨ, ਪਿਛਲੇ 4 ਹਫ਼ਤੇ",noData:"ਅਜੇ ਕੋਈ ਅੰਕ ਨਹੀਂ। ਕੁਝ ਕਸਰਤਾਂ ਕਰੋ ਅਤੇ ਤੁਹਾਡਾ ਰੁਝਾਨ ਇੱਥੇ ਦਿਖੇਗਾ।",
+recurring:"ਵਾਰ-ਵਾਰ ਹੋਣ ਵਾਲੀਆਂ ਗਲਤੀਆਂ",recent:"ਤਾਜ਼ਾ ਗਲਤੀਆਂ",focus:"ਅਗਲਾ ਧਿਆਨ",reset:"ਸਾਰੀ ਤਰੱਕੀ ਮਿਟਾਓ",
+resetQ:"ਇਸ ਨਾਲ ਤੁਹਾਡੇ ਸਾਰੇ ਅੰਕ, ਪਾਠ ਅਤੇ ਗਲਤੀਆਂ ਮਿਟ ਜਾਣਗੀਆਂ। ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।",yes:"ਹਾਂ, ਮਿਟਾਓ",cancel:"ਰੱਦ ਕਰੋ",
+saved:"ਤਰੱਕੀ ਤੁਹਾਡੇ ਖਾਤੇ ਵਿੱਚ ਸੁਰੱਖਿਅਤ",savedLocal:"ਤਰੱਕੀ ਇਸ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਸੁਰੱਖਿਅਤ",estCLB:"ਅੰਦਾਜ਼ਨ CLB",
+sk_speak:"ਬੋਲਣਾ",sk_listen:"ਸੁਣਨਾ",sk_read:"ਪੜ੍ਹਨਾ",sk_write:"ਲਿਖਣਾ",
+ty_grammar:"ਵਿਆਕਰਨ",ty_vocabulary:"ਸ਼ਬਦਾਵਲੀ",ty_spelling:"ਸ਼ਬਦ-ਜੋੜ",ty_pronunciation:"ਉਚਾਰਨ",ty_structure:"ਵਾਕ ਬਣਤਰ",
+byLevel:"ਪੱਧਰ ਮੁਤਾਬਕ ਪਾਠ",markDone:"ਪੂਰਾ ਨਿਸ਼ਾਨ ਲਗਾਓ",doneLbl:"ਪੂਰਾ",weakSkill:"ਸਭ ਤੋਂ ਕਮਜ਼ੋਰ ਹੁਨਰ: {s}",weakMis:"ਸਭ ਤੋਂ ਵੱਧ ਹੋਣ ਵਾਲੀ ਗਲਤੀ: {m}",
+mkNone:"ਕੁਝ ਕਸਰਤਾਂ ਪੂਰੀਆਂ ਕਰੋ ਅਤੇ ਐਪ ਤੁਹਾਡੇ ਕਮਜ਼ੋਰ ਹਿੱਸੇ ਦੱਸੇਗੀ।"}};
+
+/* ---------- curriculum ---------- */
+// u: id, lv, t:[en,pa], v:[[fr,en,pa]], g:[en,pa,[examples]], L:[[fr,qEn,qPa,opts,a]], S:[sentences], P:[en,pa], R:[text,[[qEn,qPa,opts,a]]], W:[en,pa,minWords]
+const U=[
+{id:"a1-1",lv:"A1",t:["Greetings and introducing yourself","ਸਲਾਮ ਅਤੇ ਆਪਣੀ ਜਾਣ-ਪਛਾਣ"],
+v:[["Bonjour","Hello / Good morning","ਸਤ ਸ੍ਰੀ ਅਕਾਲ / ਨਮਸਤੇ"],["Je m'appelle…","My name is…","ਮੇਰਾ ਨਾਮ … ਹੈ"],["J'habite à Toronto","I live in Toronto","ਮੈਂ ਟੋਰਾਂਟੋ ਵਿੱਚ ਰਹਿੰਦਾ/ਰਹਿੰਦੀ ਹਾਂ"],["Je viens de l'Inde","I come from India","ਮੈਂ ਭਾਰਤ ਤੋਂ ਹਾਂ"],["Je parle panjabi et anglais","I speak Punjabi and English","ਮੈਂ ਪੰਜਾਬੀ ਅਤੇ ਅੰਗਰੇਜ਼ੀ ਬੋਲਦਾ/ਬੋਲਦੀ ਹਾਂ"],["Enchanté / Enchantée","Nice to meet you","ਤੁਹਾਨੂੰ ਮਿਲ ਕੇ ਖੁਸ਼ੀ ਹੋਈ"]],
+g:["The verb être (to be): je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont. Use it for identity, jobs and nationality. Use vous with strangers and at work to be polite; tu is for friends and family.","ਕਿਰਿਆ être (ਹੋਣਾ): je suis, tu es, il/elle est, nous sommes, vous êtes, ils/elles sont। ਇਸਨੂੰ ਪਛਾਣ, ਕੰਮ ਅਤੇ ਕੌਮੀਅਤ ਲਈ ਵਰਤੋ। ਅਣਜਾਣ ਲੋਕਾਂ ਅਤੇ ਕੰਮ 'ਤੇ ਆਦਰ ਲਈ vous ਵਰਤੋ; tu ਦੋਸਤਾਂ ਅਤੇ ਪਰਿਵਾਰ ਲਈ ਹੈ।",["Je suis indien. / Je suis indienne.","Vous êtes d'où ?","Elle est infirmière."]],
+L:[["Bonjour, je m'appelle Amélie. J'habite à Montréal, mais je viens de Paris.","Where does Amélie live?","ਅਮੇਲੀ ਕਿੱਥੇ ਰਹਿੰਦੀ ਹੈ?",["Toronto","Montréal","Paris"],1],["Salut ! Moi, c'est Karim. Je viens du Maroc et j'ai vingt-cinq ans.","How old is Karim?","ਕਰੀਮ ਦੀ ਉਮਰ ਕਿੰਨੀ ਹੈ?",["15","25","35"],1]],
+S:["Bonjour, je m'appelle Arjun et j'habite à Toronto.","Je viens de l'Inde et je parle panjabi, hindi et anglais."],
+P:["Introduce yourself: your name, where you live, where you come from and which languages you speak.","ਆਪਣੀ ਜਾਣ-ਪਛਾਣ ਕਰਾਓ: ਤੁਹਾਡਾ ਨਾਮ, ਤੁਸੀਂ ਕਿੱਥੇ ਰਹਿੰਦੇ ਹੋ, ਕਿੱਥੋਂ ਆਏ ਹੋ ਅਤੇ ਕਿਹੜੀਆਂ ਭਾਸ਼ਾਵਾਂ ਬੋਲਦੇ ਹੋ।"],
+R:["Je m'appelle Priya. Je suis infirmière. J'habite à Brampton avec ma famille. Je parle anglais, hindi et un peu français. J'aime la musique et le cricket.",[["What is Priya's job?","ਪ੍ਰਿਆ ਦਾ ਕੰਮ ਕੀ ਹੈ?",["médecin","infirmière","professeure"],1],["Where does she live?","ਉਹ ਕਿੱਥੇ ਰਹਿੰਦੀ ਹੈ?",["Brampton","Toronto","Ottawa"],0]]],
+W:["Write 3 or 4 sentences introducing yourself to a new French class.","ਨਵੀਂ ਫ੍ਰੈਂਚ ਕਲਾਸ ਲਈ ਆਪਣੀ ਜਾਣ-ਪਛਾਣ ਦੇ 3 ਜਾਂ 4 ਵਾਕ ਲਿਖੋ।",25]},
+{id:"a1-2",lv:"A1",t:["Numbers, time and dates","ਨੰਬਰ, ਸਮਾਂ ਅਤੇ ਤਾਰੀਖਾਂ"],
+v:[["un, deux, trois, quatre, cinq","one, two, three, four, five","ਇੱਕ, ਦੋ, ਤਿੰਨ, ਚਾਰ, ਪੰਜ"],["Quelle heure est-il ?","What time is it?","ਕਿੰਨੇ ਵੱਜੇ ਹਨ?"],["Il est huit heures et demie","It's half past eight","ਸਾਢੇ ਅੱਠ ਵੱਜੇ ਹਨ"],["lundi, mardi, mercredi","Monday, Tuesday, Wednesday","ਸੋਮਵਾਰ, ਮੰਗਲਵਾਰ, ਬੁੱਧਵਾਰ"],["aujourd'hui / demain","today / tomorrow","ਅੱਜ / ਕੱਲ੍ਹ (ਆਉਣ ਵਾਲਾ)"],["J'ai trente ans","I am thirty years old","ਮੇਰੀ ਉਮਰ ਤੀਹ ਸਾਲ ਹੈ"]],
+g:["The verb avoir (to have): j'ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont. French uses avoir for age: J'ai trente ans, never Je suis trente. Dates use le + number + month: le quinze décembre.","ਕਿਰਿਆ avoir (ਕੋਲ ਹੋਣਾ): j'ai, tu as, il/elle a, nous avons, vous avez, ils/elles ont। ਫ੍ਰੈਂਚ ਵਿੱਚ ਉਮਰ ਲਈ avoir ਵਰਤਦੇ ਹਾਂ: J'ai trente ans, ਕਦੇ ਵੀ Je suis trente ਨਹੀਂ। ਤਾਰੀਖ ਲਈ le + ਨੰਬਰ + ਮਹੀਨਾ: le quinze décembre।",["J'ai deux enfants.","Le rendez-vous est le trois mars.","Il est dix heures et quart."]],
+L:[["Le rendez-vous est mardi à dix heures et demie.","When is the appointment?","ਅਪੌਇੰਟਮੈਂਟ ਕਦੋਂ ਹੈ?",["lundi, 10 h","mardi, 10 h 30","mardi, 12 h"],1],["Mon numéro de téléphone, c'est le 416 555 0172.","What are the last four digits?","ਆਖਰੀ ਚਾਰ ਅੰਕ ਕਿਹੜੇ ਹਨ?",["0172","0712","1072"],0]],
+S:["Aujourd'hui, c'est lundi quinze décembre.","J'ai trente ans et je travaille de neuf heures à dix-sept heures."],
+P:["Say today's date and the time, give your age, and say when you start and finish work or school.","ਅੱਜ ਦੀ ਤਾਰੀਖ ਅਤੇ ਸਮਾਂ ਦੱਸੋ, ਆਪਣੀ ਉਮਰ ਦੱਸੋ, ਅਤੇ ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਕੰਮ ਜਾਂ ਸਕੂਲ ਕਦੋਂ ਸ਼ੁਰੂ ਅਤੇ ਖਤਮ ਕਰਦੇ ਹੋ।"],
+R:["Bibliothèque de Toronto. Horaires : du lundi au vendredi, de 9 h à 20 h. Le samedi, de 10 h à 17 h. Fermée le dimanche et les jours fériés.",[["Is the library open on Sunday?","ਕੀ ਲਾਇਬ੍ਰੇਰੀ ਐਤਵਾਰ ਨੂੰ ਖੁੱਲ੍ਹੀ ਹੈ?",["Oui","Non"],1],["When does it close on Saturday?","ਸ਼ਨੀਵਾਰ ਨੂੰ ਇਹ ਕਦੋਂ ਬੰਦ ਹੁੰਦੀ ਹੈ?",["17 h","20 h","10 h"],0]]],
+W:["Write a short message to a friend proposing a day and a time to meet.","ਕਿਸੇ ਦੋਸਤ ਨੂੰ ਮਿਲਣ ਲਈ ਦਿਨ ਅਤੇ ਸਮਾਂ ਸੁਝਾਉਂਦਾ ਛੋਟਾ ਸੁਨੇਹਾ ਲਿਖੋ।",25]},
+{id:"a1-3",lv:"A1",t:["Family and describing people","ਪਰਿਵਾਰ ਅਤੇ ਲੋਕਾਂ ਦਾ ਵਰਣਨ"],
+v:[["la mère / le père","mother / father","ਮਾਂ / ਪਿਤਾ"],["le frère / la sœur","brother / sister","ਭਰਾ / ਭੈਣ"],["le mari / la femme","husband / wife","ਪਤੀ / ਪਤਨੀ"],["grand / grande","tall","ਲੰਮਾ / ਲੰਮੀ"],["gentil / gentille","kind","ਦਿਆਲੂ"],["marié / mariée","married","ਵਿਆਹਿਆ / ਵਿਆਹੀ"]],
+g:["Every noun is masculine or feminine: le frère, la sœur, un livre, une maison. Adjectives agree: add -e for feminine (grand, grande) and -s for plural. Possessives also agree: mon père, ma mère, mes parents.","ਹਰ ਨਾਂਵ ਪੁਲਿੰਗ ਜਾਂ ਇਸਤਰੀ ਲਿੰਗ ਹੁੰਦਾ ਹੈ: le frère, la sœur, un livre, une maison। ਵਿਸ਼ੇਸ਼ਣ ਮੇਲ ਖਾਂਦੇ ਹਨ: ਇਸਤਰੀ ਲਿੰਗ ਲਈ -e (grand, grande) ਅਤੇ ਬਹੁਵਚਨ ਲਈ -s ਜੋੜੋ। ਮੇਰਾ/ਮੇਰੀ ਵੀ ਮੇਲ ਖਾਂਦੇ ਹਨ: mon père, ma mère, mes parents।",["Ma sœur est grande.","Mes frères sont gentils.","Mon père est marié depuis trente ans."]],
+L:[["J'ai deux sœurs et un frère. Ma sœur Léa est très grande.","How many sisters does the speaker have?","ਬੋਲਣ ਵਾਲੇ ਦੀਆਂ ਕਿੰਨੀਆਂ ਭੈਣਾਂ ਹਨ?",["une","deux","trois"],1],["Mon père est médecin et ma mère est professeure.","What is the mother's job?","ਮਾਂ ਦਾ ਕੰਮ ਕੀ ਹੈ?",["médecin","professeure","infirmière"],1]],
+S:["J'ai une grande famille : deux frères et une sœur.","Ma mère est gentille et mon père est très drôle."],
+P:["Describe your family: how many people, their jobs, and one adjective for each person.","ਆਪਣੇ ਪਰਿਵਾਰ ਦਾ ਵਰਣਨ ਕਰੋ: ਕਿੰਨੇ ਲੋਕ ਹਨ, ਉਹਨਾਂ ਦੇ ਕੰਮ, ਅਤੇ ਹਰ ਇੱਕ ਲਈ ਇੱਕ ਵਿਸ਼ੇਸ਼ਣ।"],
+R:["Salut Sophie ! Je te présente ma famille. Mon mari s'appelle Raj, il est ingénieur. Nous avons une fille, Maya. Elle a six ans et elle adore dessiner. Ma mère habite avec nous.",[["What is Raj's job?","ਰਾਜ ਦਾ ਕੰਮ ਕੀ ਹੈ?",["ingénieur","cuisinier","chauffeur"],0],["How old is Maya?","ਮਾਇਆ ਦੀ ਉਮਰ ਕਿੰਨੀ ਹੈ?",["cinq ans","six ans","sept ans"],1]]],
+W:["Write 4 sentences describing one member of your family.","ਆਪਣੇ ਪਰਿਵਾਰ ਦੇ ਇੱਕ ਮੈਂਬਰ ਦਾ ਵਰਣਨ ਕਰਦੇ 4 ਵਾਕ ਲਿਖੋ।",30]},
+{id:"a1-4",lv:"A1",t:["Food and shopping","ਖਾਣਾ ਅਤੇ ਖਰੀਦਦਾਰੀ"],
+v:[["Je voudrais…","I would like…","ਮੈਨੂੰ … ਚਾਹੀਦਾ ਹੈ"],["Combien ça coûte ?","How much does it cost?","ਇਸਦੀ ਕੀਮਤ ਕਿੰਨੀ ਹੈ?"],["du pain / de l'eau","some bread / some water","ਕੁਝ ਬਰੈੱਡ / ਕੁਝ ਪਾਣੀ"],["l'épicerie","the grocery store","ਕਰਿਆਨੇ ਦੀ ਦੁਕਾਨ"],["l'addition, s'il vous plaît","the bill, please","ਬਿੱਲ ਲਿਆਓ ਜੀ"],["Je suis végétarien / végétarienne","I am vegetarian","ਮੈਂ ਸ਼ਾਕਾਹਾਰੀ ਹਾਂ"]],
+g:["Partitive articles mean 'some': du pain, de la soupe, de l'eau, des pommes. After a negative they become de: Je ne mange pas de viande. Je voudrais is more polite than je veux.","Partitive ਆਰਟੀਕਲ ਦਾ ਮਤਲਬ ਹੈ 'ਕੁਝ': du pain, de la soupe, de l'eau, des pommes। ਨਾਂਹ ਤੋਂ ਬਾਅਦ ਇਹ de ਬਣ ਜਾਂਦੇ ਹਨ: Je ne mange pas de viande। Je voudrais, je veux ਨਾਲੋਂ ਵੱਧ ਆਦਰਯੋਗ ਹੈ।",["Je voudrais du riz, s'il vous plaît.","Il n'y a pas de lait.","Nous achetons des légumes."]],
+L:[["Bonjour, je voudrais un café et deux croissants, s'il vous plaît. Ça fait six dollars cinquante.","What is the total?","ਕੁੱਲ ਕਿੰਨੇ ਪੈਸੇ ਹਨ?",["5,60 $","6,50 $","16,50 $"],1],["Désolé, nous n'avons plus de pain aujourd'hui, mais il reste des croissants.","What is sold out?","ਕੀ ਖਤਮ ਹੋ ਗਿਆ ਹੈ?",["le lait","le pain","les croissants"],1]],
+S:["Bonjour, je voudrais un kilo de pommes, s'il vous plaît.","Je ne mange pas de viande parce que je suis végétarien."],
+P:["You are in a café. Order a drink and something to eat, ask the price, and pay.","ਤੁਸੀਂ ਇੱਕ ਕੈਫ਼ੇ ਵਿੱਚ ਹੋ। ਪੀਣ ਲਈ ਅਤੇ ਖਾਣ ਲਈ ਕੁਝ ਆਰਡਰ ਕਰੋ, ਕੀਮਤ ਪੁੱਛੋ ਅਤੇ ਪੈਸੇ ਦਿਓ।"],
+R:["Épicerie Le Marché. Promotions cette semaine : pommes 2,99 $ le kilo, lait 4,50 $, riz basmati 8 $ le sac. Livraison gratuite à partir de 50 $.",[["How much is the milk?","ਦੁੱਧ ਕਿੰਨੇ ਦਾ ਹੈ?",["2,99 $","4,50 $","8 $"],1],["Free delivery starts from…","ਮੁਫ਼ਤ ਡਿਲੀਵਰੀ ਕਿੰਨੇ ਤੋਂ ਸ਼ੁਰੂ ਹੁੰਦੀ ਹੈ?",["50 $","8 $","30 $"],0]]],
+W:["Write your shopping list for the week and one sentence about what you like to eat.","ਹਫ਼ਤੇ ਲਈ ਆਪਣੀ ਖਰੀਦਦਾਰੀ ਦੀ ਸੂਚੀ ਲਿਖੋ ਅਤੇ ਇੱਕ ਵਾਕ ਲਿਖੋ ਕਿ ਤੁਹਾਨੂੰ ਕੀ ਖਾਣਾ ਪਸੰਦ ਹੈ।",25]},
+{id:"a1-5",lv:"A1",t:["My day and routine","ਮੇਰਾ ਦਿਨ ਅਤੇ ਰੁਟੀਨ"],
+v:[["se lever","to get up","ਉੱਠਣਾ"],["prendre le métro","to take the subway","ਮੈਟਰੋ ਲੈਣਾ"],["travailler","to work","ਕੰਮ ਕਰਨਾ"],["d'abord, ensuite, enfin","first, then, finally","ਪਹਿਲਾਂ, ਫਿਰ, ਅਖੀਰ ਵਿੱਚ"],["le soir","in the evening","ਸ਼ਾਮ ਨੂੰ"],["souvent / parfois","often / sometimes","ਅਕਸਰ / ਕਦੇ-ਕਦੇ"]],
+g:["Present tense of -er verbs: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent. Reflexive verbs add a pronoun: je me lève, tu te lèves, il se lève, nous nous levons.","-er ਕਿਰਿਆਵਾਂ ਦਾ ਵਰਤਮਾਨ ਕਾਲ: je parle, tu parles, il parle, nous parlons, vous parlez, ils parlent। Reflexive ਕਿਰਿਆਵਾਂ ਨਾਲ ਪੜਨਾਂਵ ਲੱਗਦਾ ਹੈ: je me lève, tu te lèves, il se lève, nous nous levons।",["Je me lève à six heures.","Nous travaillons le samedi.","Ils regardent la télé le soir."]],
+L:[["Je me lève à six heures, je prends le métro à sept heures et je commence le travail à huit heures.","When does he start work?","ਉਹ ਕੰਮ ਕਦੋਂ ਸ਼ੁਰੂ ਕਰਦਾ ਹੈ?",["6 h","7 h","8 h"],2],["Le soir, je cuisine avec ma femme et nous regardons un film.","What do they do in the evening?","ਉਹ ਸ਼ਾਮ ਨੂੰ ਕੀ ਕਰਦੇ ਹਨ?",["du sport","ils cuisinent et regardent un film","ils travaillent"],1]],
+S:["D'abord, je me lève à sept heures, ensuite je prends le métro.","Le week-end, je joue au cricket avec mes amis."],
+P:["Describe a typical day from morning to night. Use d'abord, ensuite, après and enfin.","ਸਵੇਰ ਤੋਂ ਰਾਤ ਤੱਕ ਆਪਣੇ ਆਮ ਦਿਨ ਦਾ ਵਰਣਨ ਕਰੋ। d'abord, ensuite, après ਅਤੇ enfin ਵਰਤੋ।"],
+R:["Nadia travaille dans un hôpital. Elle se lève à cinq heures parce qu'elle commence à six heures. Après le travail, elle va à la salle de sport. Le soir, elle étudie le français.",[["Why does Nadia get up at five?","ਨਾਦੀਆ ਪੰਜ ਵਜੇ ਕਿਉਂ ਉੱਠਦੀ ਹੈ?",["elle commence à six heures","elle fait du sport","elle étudie"],0],["What does she do in the evening?","ਉਹ ਸ਼ਾਮ ਨੂੰ ਕੀ ਕਰਦੀ ਹੈ?",["du sport","du français","la cuisine"],1]]],
+W:["Write 5 sentences about your daily routine.","ਆਪਣੇ ਰੋਜ਼ਾਨਾ ਰੁਟੀਨ ਬਾਰੇ 5 ਵਾਕ ਲਿਖੋ।",35]},
+{id:"a1-6",lv:"A1",t:["Getting around the city","ਸ਼ਹਿਰ ਵਿੱਚ ਆਉਣਾ-ਜਾਣਾ"],
+v:[["Où est… ?","Where is…?","… ਕਿੱਥੇ ਹੈ?"],["à gauche / à droite","on the left / on the right","ਖੱਬੇ / ਸੱਜੇ"],["tout droit","straight ahead","ਸਿੱਧਾ"],["l'arrêt d'autobus","the bus stop","ਬੱਸ ਸਟਾਪ"],["près de / loin de","near / far from","ਨੇੜੇ / ਦੂਰ"],["la gare","the train station","ਰੇਲਵੇ ਸਟੇਸ਼ਨ"]],
+g:["The verb aller (to go): je vais, tu vas, il va, nous allons, vous allez, ils vont. With à: à + le = au, à + les = aux, but à la and à l' stay. Je vais au travail, à la banque, à l'hôpital.","ਕਿਰਿਆ aller (ਜਾਣਾ): je vais, tu vas, il va, nous allons, vous allez, ils vont। à ਨਾਲ: à + le = au, à + les = aux, ਪਰ à la ਅਤੇ à l' ਉਵੇਂ ਹੀ ਰਹਿੰਦੇ ਹਨ। Je vais au travail, à la banque, à l'hôpital।",["Je vais au supermarché.","Tu vas à la gare ?","Nous allons aux chutes du Niagara."]],
+L:[["Pour aller à la banque, tournez à gauche, puis continuez tout droit. C'est à côté de la pharmacie.","What is the bank next to?","ਬੈਂਕ ਕਿਸ ਦੇ ਨਾਲ ਹੈ?",["la gare","la pharmacie","l'école"],1],["Attention : le prochain autobus arrive dans dix minutes.","When does the next bus arrive?","ਅਗਲੀ ਬੱਸ ਕਦੋਂ ਆਉਂਦੀ ਹੈ?",["2 minutes","10 minutes","20 minutes"],1]],
+S:["Excusez-moi, où est la station de métro la plus proche ?","Je vais au travail en autobus, c'est près de chez moi."],
+P:["Explain how to go from your home to your workplace or a store nearby.","ਦੱਸੋ ਕਿ ਤੁਹਾਡੇ ਘਰ ਤੋਂ ਤੁਹਾਡੇ ਕੰਮ ਵਾਲੀ ਥਾਂ ਜਾਂ ਨੇੜਲੀ ਦੁਕਾਨ ਤੱਕ ਕਿਵੇਂ ਜਾਣਾ ਹੈ।"],
+R:["Avis aux usagers : la station Union sera fermée samedi et dimanche pour des travaux. Des autobus remplaceront le métro entre Union et Bloor.",[["When is the station closed?","ਸਟੇਸ਼ਨ ਕਦੋਂ ਬੰਦ ਹੈ?",["le week-end","lundi","tous les jours"],0],["What replaces the subway?","ਮੈਟਰੋ ਦੀ ਥਾਂ ਕੀ ਚੱਲੇਗਾ?",["des taxis","des autobus","des trains"],1]]],
+W:["Write a message giving a friend directions to your home.","ਕਿਸੇ ਦੋਸਤ ਨੂੰ ਆਪਣੇ ਘਰ ਦਾ ਰਾਹ ਦੱਸਦਾ ਸੁਨੇਹਾ ਲਿਖੋ।",35]},
+{id:"a2-1",lv:"A2",t:["Last weekend: the past tense","ਪਿਛਲਾ ਵੀਕਐਂਡ: ਭੂਤਕਾਲ"],
+v:[["hier","yesterday","ਕੱਲ੍ਹ (ਬੀਤਿਆ)"],["le week-end dernier","last weekend","ਪਿਛਲਾ ਵੀਕਐਂਡ"],["j'ai visité","I visited","ਮੈਂ ਘੁੰਮਣ ਗਿਆ/ਗਈ"],["je suis allé / allée","I went","ਮੈਂ ਗਿਆ / ਗਈ"],["on a mangé","we ate","ਅਸੀਂ ਖਾਧਾ"],["c'était super","it was great","ਬਹੁਤ ਵਧੀਆ ਸੀ"]],
+g:["Passé composé = avoir or être + past participle. Most verbs use avoir: j'ai mangé, j'ai fini, j'ai pris. Movement and change verbs use être (aller, venir, arriver, partir, rester, naître, mourir…) and the participle agrees: elle est allée, ils sont partis.","Passé composé = avoir ਜਾਂ être + past participle। ਜ਼ਿਆਦਾਤਰ ਕਿਰਿਆਵਾਂ avoir ਵਰਤਦੀਆਂ ਹਨ: j'ai mangé, j'ai fini, j'ai pris। ਆਉਣ-ਜਾਣ ਅਤੇ ਬਦਲਾਅ ਵਾਲੀਆਂ ਕਿਰਿਆਵਾਂ être ਵਰਤਦੀਆਂ ਹਨ (aller, venir, arriver, partir, rester…) ਅਤੇ participle ਮੇਲ ਖਾਂਦਾ ਹੈ: elle est allée, ils sont partis।",["Hier, j'ai travaillé jusqu'à vingt heures.","Elle est arrivée au Canada en 2023.","Nous avons pris le train."]],
+L:[["Samedi dernier, je suis allée aux chutes du Niagara avec mes cousins. On a pris beaucoup de photos.","Where did she go?","ਉਹ ਕਿੱਥੇ ਗਈ?",["à Ottawa","aux chutes du Niagara","à Montréal"],1],["Hier soir, j'ai regardé le match de hockey, mais mon équipe a perdu.","What happened to his team?","ਉਸਦੀ ਟੀਮ ਨਾਲ ਕੀ ਹੋਇਆ?",["elle a gagné","elle a perdu","il n'a pas regardé"],1]],
+S:["Le week-end dernier, je suis allé chez mon ami et nous avons cuisiné ensemble.","Hier, j'ai travaillé toute la journée, alors je suis rentré tard."],
+P:["Talk about what you did last weekend. Use at least five verbs in the passé composé.","ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਪਿਛਲੇ ਵੀਕਐਂਡ ਕੀ ਕੀਤਾ। ਘੱਟੋ-ਘੱਟ ਪੰਜ ਕਿਰਿਆਵਾਂ passé composé ਵਿੱਚ ਵਰਤੋ।"],
+R:["Coucou ! Désolée, je n'ai pas pu venir à ta fête samedi. Ma fille a été malade et nous sommes allés chez le médecin. Elle va mieux maintenant. On se voit la semaine prochaine ?",[["Why didn't she come to the party?","ਉਹ ਪਾਰਟੀ ਵਿੱਚ ਕਿਉਂ ਨਹੀਂ ਆਈ?",["elle a travaillé","sa fille a été malade","elle était en voyage"],1],["Where did they go?","ਉਹ ਕਿੱਥੇ ਗਏ?",["chez le médecin","au restaurant","au parc"],0]]],
+W:["Write an email to a friend about your last weekend (60 to 80 words).","ਕਿਸੇ ਦੋਸਤ ਨੂੰ ਆਪਣੇ ਪਿਛਲੇ ਵੀਕਐਂਡ ਬਾਰੇ ਈਮੇਲ ਲਿਖੋ (60 ਤੋਂ 80 ਸ਼ਬਦ)।",60]},
+{id:"a2-2",lv:"A2",t:["Housing and renting","ਮਕਾਨ ਅਤੇ ਕਿਰਾਏ 'ਤੇ ਲੈਣਾ"],
+v:[["un appartement","an apartment","ਅਪਾਰਟਮੈਂਟ"],["le loyer","the rent","ਕਿਰਾਇਆ"],["le propriétaire","the landlord","ਮਕਾਨ ਮਾਲਕ"],["chauffé et éclairé","heat and electricity included","ਹੀਟ ਅਤੇ ਬਿਜਲੀ ਸ਼ਾਮਲ"],["une chambre","a bedroom","ਸੌਣ ਵਾਲਾ ਕਮਰਾ"],["disponible","available","ਉਪਲਬਧ"]],
+g:["Three ways to ask a question: intonation (Le loyer est inclus ?), est-ce que (Est-ce que le loyer est inclus ?), and inversion, more formal (Le loyer est-il inclus ?). Question words: combien, quand, où, pourquoi, comment, quel/quelle.","ਸਵਾਲ ਪੁੱਛਣ ਦੇ ਤਿੰਨ ਤਰੀਕੇ: ਆਵਾਜ਼ ਉੱਚੀ ਕਰਕੇ (Le loyer est inclus ?), est-ce que ਨਾਲ (Est-ce que le loyer est inclus ?), ਅਤੇ ਉਲਟਾ ਕ੍ਰਮ, ਜੋ ਵੱਧ ਰਸਮੀ ਹੈ (Le loyer est-il inclus ?)। ਸਵਾਲੀਆ ਸ਼ਬਦ: combien, quand, où, pourquoi, comment, quel/quelle।",["Combien coûte le loyer ?","Est-ce que je peux visiter samedi ?","Quand est-ce que l'appartement est disponible ?"]],
+L:[["L'appartement a deux chambres. Le loyer est de mille huit cents dollars par mois, chauffé et éclairé.","How much is the rent?","ਕਿਰਾਇਆ ਕਿੰਨਾ ਹੈ?",["1 500 $","1 800 $","2 800 $"],1],["Il est disponible à partir du premier février. Vous pouvez le visiter samedi matin.","When is it available?","ਇਹ ਕਦੋਂ ਉਪਲਬਧ ਹੈ?",["le 1er janvier","le 1er février","le 1er mars"],1]],
+S:["Bonjour, je vous appelle au sujet de l'appartement à louer.","Est-ce que les animaux sont acceptés et est-ce que le stationnement est inclus ?"],
+P:["Call a landlord about an apartment. Ask at least five questions: price, size, date, what's included, and a visit.","ਕਿਸੇ ਅਪਾਰਟਮੈਂਟ ਬਾਰੇ ਮਕਾਨ ਮਾਲਕ ਨੂੰ ਫ਼ੋਨ ਕਰੋ। ਘੱਟੋ-ਘੱਟ ਪੰਜ ਸਵਾਲ ਪੁੱਛੋ: ਕੀਮਤ, ਆਕਾਰ, ਤਾਰੀਖ, ਕੀ ਸ਼ਾਮਲ ਹੈ, ਅਤੇ ਦੇਖਣ ਦਾ ਸਮਾਂ।"],
+R:["À louer, Scarborough. Grand appartement d'une chambre, près du métro. 1 650 $ par mois, électricité non incluse. Laveuse et sécheuse dans l'immeuble. Non-fumeurs seulement. Contactez Marc après 18 h.",[["Is electricity included?","ਕੀ ਬਿਜਲੀ ਸ਼ਾਮਲ ਹੈ?",["Oui","Non"],1],["When should you contact Marc?","ਮਾਰਕ ਨਾਲ ਕਦੋਂ ਸੰਪਰਕ ਕਰਨਾ ਹੈ?",["avant 18 h","après 18 h","le matin"],1]]],
+W:["Write an email to the landlord asking to visit the apartment and for two pieces of information.","ਮਕਾਨ ਮਾਲਕ ਨੂੰ ਈਮੇਲ ਲਿਖੋ: ਅਪਾਰਟਮੈਂਟ ਦੇਖਣ ਦੀ ਬੇਨਤੀ ਕਰੋ ਅਤੇ ਦੋ ਜਾਣਕਾਰੀਆਂ ਮੰਗੋ।",60]},
+{id:"a2-3",lv:"A2",t:["Health and appointments","ਸਿਹਤ ਅਤੇ ਅਪੌਇੰਟਮੈਂਟ"],
+v:[["J'ai mal à la tête","I have a headache","ਮੇਰੇ ਸਿਰ ਵਿੱਚ ਦਰਦ ਹੈ"],["un rendez-vous","an appointment","ਅਪੌਇੰਟਮੈਂਟ"],["la fièvre","fever","ਬੁਖਾਰ"],["une ordonnance","a prescription","ਡਾਕਟਰ ਦੀ ਪਰਚੀ"],["la carte santé","health card","ਹੈਲਥ ਕਾਰਡ"],["depuis deux jours","for two days","ਦੋ ਦਿਨਾਂ ਤੋਂ"]],
+g:["Avoir mal à + body part: j'ai mal au dos, à la gorge, à l'oreille, aux dents. Use depuis + present tense for something that started in the past and continues: J'ai de la fièvre depuis hier (not 'j'ai eu').","Avoir mal à + ਸਰੀਰ ਦਾ ਹਿੱਸਾ: j'ai mal au dos, à la gorge, à l'oreille, aux dents। ਜੋ ਚੀਜ਼ ਪਹਿਲਾਂ ਸ਼ੁਰੂ ਹੋਈ ਅਤੇ ਅਜੇ ਵੀ ਜਾਰੀ ਹੈ, ਉਸ ਲਈ depuis + ਵਰਤਮਾਨ ਕਾਲ: J'ai de la fièvre depuis hier ('j'ai eu' ਨਹੀਂ)।",["J'ai mal au ventre depuis ce matin.","Elle tousse depuis une semaine.","Avez-vous de la fièvre ?"]],
+L:[["Clinique Saint-Laurent, bonjour. Le docteur Tremblay peut vous voir jeudi à quatorze heures. N'oubliez pas votre carte santé.","What must you bring?","ਤੁਹਾਨੂੰ ਕੀ ਲਿਆਉਣਾ ਹੈ?",["une ordonnance","la carte santé","le passeport"],1],["J'ai mal à la gorge depuis trois jours et j'ai un peu de fièvre.","For how long has she been sick?","ਉਹ ਕਿੰਨੇ ਸਮੇਂ ਤੋਂ ਬਿਮਾਰ ਹੈ?",["2 jours","3 jours","une semaine"],1]],
+S:["Bonjour, je voudrais prendre rendez-vous avec un médecin, s'il vous plaît.","J'ai mal au dos depuis une semaine et je dors mal."],
+P:["Phone a clinic: explain your symptoms and since when, and ask for an appointment.","ਕਲੀਨਿਕ ਨੂੰ ਫ਼ੋਨ ਕਰੋ: ਆਪਣੇ ਲੱਛਣ ਅਤੇ ਕਦੋਂ ਤੋਂ ਹਨ ਦੱਸੋ, ਅਤੇ ਅਪੌਇੰਟਮੈਂਟ ਮੰਗੋ।"],
+R:["Pharmacie Bonsanté. Pour renouveler une ordonnance, appelez 24 heures à l'avance. Les vaccins contre la grippe sont gratuits avec la carte santé de l'Ontario, sans rendez-vous, du lundi au samedi.",[["How early should you call for a renewal?","ਪਰਚੀ ਨਵੀਂ ਕਰਵਾਉਣ ਲਈ ਕਿੰਨਾ ਪਹਿਲਾਂ ਫ਼ੋਨ ਕਰਨਾ ਹੈ?",["1 heure","24 heures","une semaine"],1],["Do you need an appointment for the flu vaccine?","ਕੀ ਫਲੂ ਦੇ ਟੀਕੇ ਲਈ ਅਪੌਇੰਟਮੈਂਟ ਚਾਹੀਦੀ ਹੈ?",["Oui","Non"],1]]],
+W:["Write a note to your manager: you are sick, you can't come to work, and say when you will return.","ਆਪਣੇ ਮੈਨੇਜਰ ਨੂੰ ਨੋਟ ਲਿਖੋ: ਤੁਸੀਂ ਬਿਮਾਰ ਹੋ, ਕੰਮ 'ਤੇ ਨਹੀਂ ਆ ਸਕਦੇ, ਅਤੇ ਦੱਸੋ ਕਿ ਕਦੋਂ ਵਾਪਸ ਆਓਗੇ।",60]},
+{id:"a2-4",lv:"A2",t:["Work and job search","ਕੰਮ ਅਤੇ ਨੌਕਰੀ ਦੀ ਤਲਾਸ਼"],
+v:[["un emploi","a job","ਨੌਕਰੀ"],["un CV","a résumé","ਰਿਜ਼ਿਊਮ"],["une entrevue","a job interview","ਇੰਟਰਵਿਊ"],["l'expérience","experience","ਤਜਰਬਾ"],["à temps plein / à temps partiel","full-time / part-time","ਪੂਰਾ ਸਮਾਂ / ਅੱਧਾ ਸਮਾਂ"],["le salaire","the salary","ਤਨਖਾਹ"]],
+g:["Imparfait describes the background and habits in the past: je travaillais, c'était, il y avait. Passé composé is for completed events: J'ai trouvé un emploi. Imparfait = stem of nous form + -ais, -ais, -ait, -ions, -iez, -aient.","Imparfait ਬੀਤੇ ਸਮੇਂ ਦੇ ਪਿਛੋਕੜ ਅਤੇ ਆਦਤਾਂ ਦੱਸਦਾ ਹੈ: je travaillais, c'était, il y avait। Passé composé ਪੂਰੀਆਂ ਹੋਈਆਂ ਘਟਨਾਵਾਂ ਲਈ ਹੈ: J'ai trouvé un emploi। Imparfait = nous ਰੂਪ ਦੀ ਜੜ੍ਹ + -ais, -ais, -ait, -ions, -iez, -aient।",["En Inde, je travaillais dans une banque.","Quand j'étais jeune, j'habitais à Ludhiana.","Hier, j'ai envoyé mon CV."]],
+L:[["Nous cherchons un caissier à temps partiel, vingt heures par semaine, le soir et le week-end.","How many hours per week?","ਹਫ਼ਤੇ ਵਿੱਚ ਕਿੰਨੇ ਘੰਟੇ?",["20","30","40"],0],["Le salaire est de dix-sept dollars vingt de l'heure, et la formation est payée.","What is the hourly pay?","ਪ੍ਰਤੀ ਘੰਟਾ ਤਨਖਾਹ ਕਿੰਨੀ ਹੈ?",["17,20 $","20 $","27,20 $"],0]],
+S:["En Inde, je travaillais comme comptable dans une grande entreprise.","J'ai trois ans d'expérience et je suis disponible à temps plein."],
+P:["Job interview: present your experience and your strengths, and say why you want this job.","ਨੌਕਰੀ ਦੀ ਇੰਟਰਵਿਊ: ਆਪਣਾ ਤਜਰਬਾ ਅਤੇ ਖੂਬੀਆਂ ਦੱਸੋ, ਅਤੇ ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਇਹ ਨੌਕਰੀ ਕਿਉਂ ਚਾਹੁੰਦੇ ਹੋ।"],
+R:["Entrepôt Nord recrute ! Préparateurs de commandes, quart de nuit, 19 $ de l'heure. Exigences : pouvoir soulever 20 kg et avoir des bottes de sécurité. Envoyez votre CV avant le 30 janvier.",[["Which shift is it?","ਇਹ ਕਿਹੜੀ ਸ਼ਿਫਟ ਹੈ?",["jour","soir","nuit"],2],["What is required?","ਕੀ ਜ਼ਰੂਰੀ ਹੈ?",["un diplôme universitaire","des bottes de sécurité","une voiture"],1]]],
+W:["Write a short email applying for a part-time job (80 to 100 words).","ਅੱਧੇ ਸਮੇਂ ਦੀ ਨੌਕਰੀ ਲਈ ਅਰਜ਼ੀ ਦੀ ਛੋਟੀ ਈਮੇਲ ਲਿਖੋ (80 ਤੋਂ 100 ਸ਼ਬਦ)।",80]},
+{id:"a2-5",lv:"A2",t:["Plans and invitations","ਯੋਜਨਾਵਾਂ ਅਤੇ ਸੱਦੇ"],
+v:[["Ça te dit de… ?","Do you feel like…?","ਕੀ ਤੇਰਾ … ਦਾ ਮਨ ਹੈ?"],["je vais + verbe","I'm going to…","ਮੈਂ … ਕਰਨ ਜਾ ਰਿਹਾ/ਰਹੀ ਹਾਂ"],["volontiers","gladly","ਖੁਸ਼ੀ ਨਾਲ"],["je ne suis pas libre","I'm not free","ਮੈਂ ਵਿਹਲਾ/ਵਿਹਲੀ ਨਹੀਂ ਹਾਂ"],["la semaine prochaine","next week","ਅਗਲੇ ਹਫ਼ਤੇ"],["on se retrouve à…","let's meet at…","ਆਪਾਂ … 'ਤੇ ਮਿਲਦੇ ਹਾਂ"]],
+g:["Near future: aller + infinitive (Je vais travailler). Simple future for plans and promises: je partirai, tu verras, nous serons. Accept: Avec plaisir ! Refuse politely: Merci, mais je ne peux pas, parce que…","ਨੇੜਲਾ ਭਵਿੱਖ: aller + infinitive (Je vais travailler)। ਯੋਜਨਾਵਾਂ ਅਤੇ ਵਾਅਦਿਆਂ ਲਈ ਸਧਾਰਨ ਭਵਿੱਖ: je partirai, tu verras, nous serons। ਮੰਨਣ ਲਈ: Avec plaisir ! ਆਦਰ ਨਾਲ ਨਾਂਹ ਲਈ: Merci, mais je ne peux pas, parce que…",["Je vais visiter Québec en juillet.","Nous serons là à dix-neuf heures.","Merci, mais je travaille samedi."]],
+L:[["Ça te dit d'aller au cinéma vendredi soir ? Le film commence à vingt heures.","Which day?","ਕਿਹੜਾ ਦਿਨ?",["jeudi","vendredi","samedi"],1],["Merci pour l'invitation, mais je ne suis pas libre samedi. Je vais travailler.","Does the person accept?","ਕੀ ਉਹ ਸੱਦਾ ਮੰਨਦਾ ਹੈ?",["Oui","Non"],1]],
+S:["Ça te dit de venir dîner chez nous dimanche prochain ?","L'été prochain, je vais voyager au Québec avec ma famille."],
+P:["Invite a friend to an event: say what, when and where, and convince them to come.","ਕਿਸੇ ਦੋਸਤ ਨੂੰ ਕਿਸੇ ਸਮਾਗਮ ਲਈ ਸੱਦਾ ਦਿਓ: ਕੀ, ਕਦੋਂ ਅਤੇ ਕਿੱਥੇ ਦੱਸੋ, ਅਤੇ ਉਸਨੂੰ ਆਉਣ ਲਈ ਮਨਾਓ।"],
+R:["Fête de quartier ! Samedi 14 juin, de 11 h à 16 h, au parc Riverdale. Musique, jeux pour enfants et repas partagé : apportez un plat de votre pays ! Entrée gratuite.",[["What should you bring?","ਤੁਹਾਨੂੰ ਕੀ ਲਿਆਉਣਾ ਚਾਹੀਦਾ ਹੈ?",["de l'argent","un plat","un cadeau"],1],["How much is it?","ਇਸਦੀ ਕੀਮਤ ਕੀ ਹੈ?",["gratuit","10 $","5 $"],0]]],
+W:["Reply to the neighbourhood party invitation: accept or refuse politely and explain why.","ਮੁਹੱਲੇ ਦੀ ਪਾਰਟੀ ਦੇ ਸੱਦੇ ਦਾ ਜਵਾਬ ਦਿਓ: ਆਦਰ ਨਾਲ ਹਾਂ ਜਾਂ ਨਾਂਹ ਕਰੋ ਅਤੇ ਕਾਰਨ ਦੱਸੋ।",60]},
+{id:"a2-6",lv:"A2",t:["Services and solving problems","ਸੇਵਾਵਾਂ ਅਤੇ ਸਮੱਸਿਆਵਾਂ ਹੱਲ ਕਰਨਾ"],
+v:[["Il y a un problème avec…","There's a problem with…","… ਨਾਲ ਸਮੱਸਿਆ ਹੈ"],["rembourser","to refund","ਪੈਸੇ ਵਾਪਸ ਕਰਨਾ"],["échanger","to exchange","ਬਦਲਣਾ"],["en panne","broken down","ਖਰਾਬ"],["le reçu","the receipt","ਰਸੀਦ"],["une plainte","a complaint","ਸ਼ਿਕਾਇਤ"]],
+g:["Polite requests use the conditional: Pourriez-vous… ? J'aimerais… Est-ce que vous pourriez… ? Object pronouns replace a noun and go before the verb: Je l'ai acheté hier. Pouvez-vous le réparer ?","ਆਦਰਯੋਗ ਬੇਨਤੀਆਂ ਲਈ conditional ਵਰਤੋ: Pourriez-vous… ? J'aimerais… Est-ce que vous pourriez… ? Object ਪੜਨਾਂਵ ਨਾਂਵ ਦੀ ਥਾਂ ਲੈਂਦੇ ਹਨ ਅਤੇ ਕਿਰਿਆ ਤੋਂ ਪਹਿਲਾਂ ਆਉਂਦੇ ਹਨ: Je l'ai acheté hier। Pouvez-vous le réparer ?",["Pourriez-vous m'aider ?","J'aimerais être remboursé.","Je les ai perdus."]],
+L:[["Bonjour, j'ai acheté ce téléphone la semaine dernière, mais il ne fonctionne pas. Pourriez-vous me le rembourser ?","What does she want?","ਉਹ ਕੀ ਚਾਹੁੰਦੀ ਹੈ?",["un échange","un remboursement","une réparation"],1],["Sans le reçu, nous pouvons seulement faire un échange.","Without a receipt, the store offers…","ਰਸੀਦ ਤੋਂ ਬਿਨਾਂ ਦੁਕਾਨ ਕੀ ਦਿੰਦੀ ਹੈ?",["un remboursement","un échange","rien"],1]],
+S:["Excusez-moi, le chauffage de mon appartement est en panne depuis hier.","Pourriez-vous envoyer un technicien le plus vite possible, s'il vous plaît ?"],
+P:["Complain to a store about a product that doesn't work and ask politely for a solution.","ਦੁਕਾਨ ਨੂੰ ਖਰਾਬ ਚੀਜ਼ ਬਾਰੇ ਸ਼ਿਕਾਇਤ ਕਰੋ ਅਤੇ ਆਦਰ ਨਾਲ ਹੱਲ ਮੰਗੋ।"],
+R:["Politique de retour : vous pouvez retourner un article dans les 30 jours avec le reçu original. Les articles en solde ne sont ni repris ni échangés.",[["How long do you have to return an item?","ਚੀਜ਼ ਵਾਪਸ ਕਰਨ ਲਈ ਕਿੰਨਾ ਸਮਾਂ ਹੈ?",["15 jours","30 jours","60 jours"],1],["What about sale items?","ਸੇਲ ਵਾਲੀਆਂ ਚੀਜ਼ਾਂ ਬਾਰੇ ਕੀ ਨਿਯਮ ਹੈ?",["repris","échangés","ni repris ni échangés"],2]]],
+W:["Write an email to your landlord about a problem in your apartment and ask for a repair.","ਆਪਣੇ ਅਪਾਰਟਮੈਂਟ ਦੀ ਸਮੱਸਿਆ ਬਾਰੇ ਮਕਾਨ ਮਾਲਕ ਨੂੰ ਈਮੇਲ ਲਿਖੋ ਅਤੇ ਮੁਰੰਮਤ ਮੰਗੋ।",70]},
+{id:"b1-1",lv:"B1",t:["Giving your opinion","ਆਪਣੀ ਰਾਏ ਦੇਣਾ"],
+v:[["À mon avis,…","In my opinion,…","ਮੇਰੀ ਰਾਏ ਵਿੱਚ,…"],["Je pense que…","I think that…","ਮੈਨੂੰ ਲੱਗਦਾ ਹੈ ਕਿ…"],["d'un côté… de l'autre…","on one hand… on the other…","ਇੱਕ ਪਾਸੇ… ਦੂਜੇ ਪਾਸੇ…"],["par exemple","for example","ਉਦਾਹਰਨ ਲਈ"],["parce que / car","because","ਕਿਉਂਕਿ"],["cependant","however","ਪਰ, ਫਿਰ ਵੀ"]],
+g:["Build an opinion in four steps: opinion, reason 1, reason 2 with an example, conclusion. Connectors: d'abord, de plus, cependant, donc, en conclusion. Je pense que + indicative; Je ne pense pas que + subjunctive (Je ne pense pas que ce soit facile).","ਰਾਏ ਚਾਰ ਕਦਮਾਂ ਵਿੱਚ ਬਣਾਓ: ਰਾਏ, ਪਹਿਲਾ ਕਾਰਨ, ਉਦਾਹਰਨ ਨਾਲ ਦੂਜਾ ਕਾਰਨ, ਸਿੱਟਾ। ਜੋੜਨ ਵਾਲੇ ਸ਼ਬਦ: d'abord, de plus, cependant, donc, en conclusion। Je pense que + indicative; Je ne pense pas que + subjunctive (Je ne pense pas que ce soit facile)।",["À mon avis, le transport en commun est essentiel.","De plus, c'est moins cher que la voiture.","Je ne pense pas que ce soit une bonne idée."]],
+L:[["À mon avis, le télétravail est pratique parce qu'on gagne du temps. Cependant, on se sent parfois seul.","What negative point does she mention?","ਉਹ ਕਿਹੜੀ ਨਕਾਰਾਤਮਕ ਗੱਲ ਦੱਸਦੀ ਹੈ?",["on perd du temps","on se sent seul","c'est cher"],1],["Je pense que les transports en commun à Toronto sont chers, mais ils sont plus écologiques que la voiture.","What advantage does he give?","ਉਹ ਕਿਹੜਾ ਫਾਇਦਾ ਦੱਸਦਾ ਹੈ?",["moins chers","plus écologiques","plus rapides"],1]],
+S:["À mon avis, apprendre une deuxième langue ouvre beaucoup de portes au Canada.","D'un côté, la ville est chère ; de l'autre, il y a plus d'emplois."],
+P:["Is it better to live in a big city or a small town? Give your opinion with two reasons and an example. Speak for about 2 minutes.","ਕੀ ਵੱਡੇ ਸ਼ਹਿਰ ਵਿੱਚ ਰਹਿਣਾ ਬਿਹਤਰ ਹੈ ਜਾਂ ਛੋਟੇ ਕਸਬੇ ਵਿੱਚ? ਦੋ ਕਾਰਨਾਂ ਅਤੇ ਇੱਕ ਉਦਾਹਰਨ ਨਾਲ ਆਪਣੀ ਰਾਏ ਦਿਓ। ਲਗਭਗ 2 ਮਿੰਟ ਬੋਲੋ।"],
+R:["Forum : faut-il interdire les téléphones à l'école ? Julie : Oui, les élèves sont moins concentrés et ils passent la récréation sur leur écran. Omar : Non, le téléphone peut être utile pour apprendre, si les professeurs encadrent son utilisation.",[["What is Julie's position?","ਜੂਲੀ ਦੀ ਰਾਏ ਕੀ ਹੈ?",["pour l'interdiction","contre l'interdiction"],0],["Omar agrees with phones on one condition. Which?","ਓਮਰ ਇੱਕ ਸ਼ਰਤ 'ਤੇ ਫ਼ੋਨ ਨਾਲ ਸਹਿਮਤ ਹੈ। ਕਿਹੜੀ?",["si les professeurs encadrent","seulement le soir","jamais"],0]]],
+W:["Write a forum post giving your opinion on working from home (about 120 words).","ਘਰੋਂ ਕੰਮ ਕਰਨ ਬਾਰੇ ਆਪਣੀ ਰਾਏ ਦਿੰਦੀ ਫੋਰਮ ਪੋਸਟ ਲਿਖੋ (ਲਗਭਗ 120 ਸ਼ਬਦ)।",110]},
+{id:"b1-2",lv:"B1",t:["Telling stories and experiences","ਕਹਾਣੀਆਂ ਅਤੇ ਤਜਰਬੇ ਸੁਣਾਉਣਾ"],
+v:[["quand je suis arrivé / arrivée","when I arrived","ਜਦੋਂ ਮੈਂ ਪਹੁੰਚਿਆ / ਪਹੁੰਚੀ"],["au début","at the beginning","ਸ਼ੁਰੂ ਵਿੱਚ"],["tout à coup","suddenly","ਅਚਾਨਕ"],["finalement","in the end","ਆਖ਼ਰਕਾਰ"],["j'ai réussi à…","I managed to…","ਮੈਂ … ਕਰਨ ਵਿੱਚ ਕਾਮਯਾਬ ਹੋਇਆ/ਹੋਈ"],["je me suis habitué / habituée","I got used to it","ਮੈਨੂੰ ਆਦਤ ਪੈ ਗਈ"]],
+g:["In a story, imparfait sets the scene (il faisait froid, j'étais fatigué) and passé composé moves the action forward (je suis sorti, j'ai vu). Signal words: tout à coup and soudain usually take passé composé; d'habitude and souvent take imparfait.","ਕਹਾਣੀ ਵਿੱਚ imparfait ਮਾਹੌਲ ਦੱਸਦਾ ਹੈ (il faisait froid, j'étais fatigué) ਅਤੇ passé composé ਘਟਨਾ ਨੂੰ ਅੱਗੇ ਵਧਾਉਂਦਾ ਹੈ (je suis sorti, j'ai vu)। ਸੰਕੇਤ ਸ਼ਬਦ: tout à coup ਅਤੇ soudain ਨਾਲ ਅਕਸਰ passé composé; d'habitude ਅਤੇ souvent ਨਾਲ imparfait।",["Il neigeait quand je suis sorti.","D'habitude, je prenais le bus.","Tout à coup, le téléphone a sonné."]],
+L:[["Quand je suis arrivé au Canada, il faisait moins vingt. Au début, c'était difficile, mais finalement je me suis habitué à l'hiver.","How was it at the beginning?","ਸ਼ੁਰੂ ਵਿੱਚ ਕਿਵੇਂ ਸੀ?",["facile","difficile","ennuyeux"],1],["Tout à coup, le métro s'est arrêté et nous avons attendu quarante minutes dans le tunnel.","How long did they wait?","ਉਹਨਾਂ ਨੇ ਕਿੰਨੀ ਦੇਰ ਉਡੀਕ ਕੀਤੀ?",["14 minutes","40 minutes","4 minutes"],1]],
+S:["Quand je suis arrivée à Toronto, je ne connaissais personne.","Il neigeait beaucoup, alors j'ai décidé de rester à la maison."],
+P:["Tell the story of your first week in Canada: where you lived, what was difficult, and one thing that happened.","ਕੈਨੇਡਾ ਵਿੱਚ ਆਪਣੇ ਪਹਿਲੇ ਹਫ਼ਤੇ ਦੀ ਕਹਾਣੀ ਸੁਣਾਓ: ਤੁਸੀਂ ਕਿੱਥੇ ਰਹੇ, ਕੀ ਔਖਾ ਸੀ, ਅਤੇ ਇੱਕ ਗੱਲ ਜੋ ਵਾਪਰੀ।"],
+R:["Arrivée de Colombie il y a deux ans, Ana a d'abord travaillé dans un restaurant. Le soir, elle suivait des cours de français gratuits. Après un an, elle a obtenu un certificat et aujourd'hui elle travaille comme assistante dentaire à Ottawa.",[["Where did Ana work first?","ਅਨਾ ਨੇ ਪਹਿਲਾਂ ਕਿੱਥੇ ਕੰਮ ਕੀਤਾ?",["à l'hôpital","au restaurant","à l'école"],1],["What is her job today?","ਅੱਜ ਉਸਦਾ ਕੰਮ ਕੀ ਹੈ?",["assistante dentaire","cuisinière","professeure"],0]]],
+W:["Write about a memorable day in your life (about 120 words). Use passé composé and imparfait.","ਆਪਣੀ ਜ਼ਿੰਦਗੀ ਦੇ ਇੱਕ ਯਾਦਗਾਰ ਦਿਨ ਬਾਰੇ ਲਿਖੋ (ਲਗਭਗ 120 ਸ਼ਬਦ)। passé composé ਅਤੇ imparfait ਵਰਤੋ।",110]},
+{id:"b1-3",lv:"B1",t:["Getting information (TEF A, TCF Task 2)","ਜਾਣਕਾਰੀ ਲੈਣਾ (TEF A, TCF ਕੰਮ 2)"],
+v:[["Je me renseigne au sujet de…","I'm calling to enquire about…","ਮੈਂ … ਬਾਰੇ ਜਾਣਕਾਰੀ ਲੈ ਰਿਹਾ/ਰਹੀ ਹਾਂ"],["Pourriez-vous me dire… ?","Could you tell me…?","ਕੀ ਤੁਸੀਂ ਮੈਨੂੰ ਦੱਸ ਸਕਦੇ ਹੋ…?"],["les frais d'inscription","registration fees","ਦਾਖਲਾ ਫੀਸ"],["les horaires","the schedule","ਸਮਾਂ-ਸਾਰਣੀ"],["il faut…","you need to… / one must…","… ਜ਼ਰੂਰੀ ਹੈ"],["Est-ce qu'il y a une réduction ?","Is there a discount?","ਕੀ ਕੋਈ ਛੋਟ ਹੈ?"]],
+g:["Indirect questions are polite and common in exams: Pourriez-vous me dire combien ça coûte ? Je voudrais savoir si le cours est en ligne. After si, ce que, où, quand the word order is normal (no inversion, no est-ce que).","ਅਸਿੱਧੇ ਸਵਾਲ ਆਦਰਯੋਗ ਹਨ ਅਤੇ ਪ੍ਰੀਖਿਆ ਵਿੱਚ ਆਮ ਹਨ: Pourriez-vous me dire combien ça coûte ? Je voudrais savoir si le cours est en ligne। si, ce que, où, quand ਤੋਂ ਬਾਅਦ ਸ਼ਬਦਾਂ ਦਾ ਕ੍ਰਮ ਆਮ ਰਹਿੰਦਾ ਹੈ (ਨਾ ਉਲਟਾ ਕ੍ਰਮ, ਨਾ est-ce que)।",["Je voudrais savoir où se trouve le centre.","Pouvez-vous me dire quand commence le cours ?","J'aimerais savoir ce qu'il faut apporter."]],
+L:[["Les cours de natation pour adultes ont lieu le mardi et le jeudi de dix-neuf heures à vingt heures. L'inscription coûte cent vingt dollars pour dix séances.","How much is registration?","ਦਾਖਲਾ ਕਿੰਨੇ ਦਾ ਹੈ?",["100 $","120 $","210 $"],1],["Les résidents de la ville ont droit à une réduction de quinze pour cent sur présentation d'une preuve d'adresse.","Who gets a discount?","ਛੋਟ ਕਿਸਨੂੰ ਮਿਲਦੀ ਹੈ?",["les étudiants","les résidents","les aînés"],1]],
+S:["Je voudrais savoir s'il reste des places pour le cours du samedi.","Pourriez-vous me dire quels documents il faut apporter pour l'inscription ?"],
+P:["You saw an ad for evening French classes. Leave a voice message or call and ask 8 to 10 questions: schedule, price, level test, location, materials and discounts.","ਤੁਸੀਂ ਸ਼ਾਮ ਦੀਆਂ ਫ੍ਰੈਂਚ ਕਲਾਸਾਂ ਦਾ ਇਸ਼ਤਿਹਾਰ ਦੇਖਿਆ। ਫ਼ੋਨ ਕਰੋ ਅਤੇ 8 ਤੋਂ 10 ਸਵਾਲ ਪੁੱਛੋ: ਸਮਾਂ, ਕੀਮਤ, ਪੱਧਰ ਟੈਸਟ, ਥਾਂ, ਸਮੱਗਰੀ ਅਤੇ ਛੋਟਾਂ।"],
+R:["Centre communautaire Parkdale. Ateliers d'informatique pour débutants : six semaines, le mercredi soir. 40 $, gratuit pour les nouveaux arrivants (preuve de statut requise). Places limitées : inscription en ligne seulement.",[["Who can take it for free?","ਇਹ ਮੁਫ਼ਤ ਕੌਣ ਲੈ ਸਕਦਾ ਹੈ?",["les aînés","les nouveaux arrivants","les étudiants"],1],["How do you register?","ਦਾਖਲਾ ਕਿਵੇਂ ਹੁੰਦਾ ਹੈ?",["en ligne","par téléphone","sur place"],0]]],
+W:["Email the community centre and ask for four pieces of information about the workshop.","ਕਮਿਊਨਿਟੀ ਸੈਂਟਰ ਨੂੰ ਈਮੇਲ ਕਰੋ ਅਤੇ ਵਰਕਸ਼ਾਪ ਬਾਰੇ ਚਾਰ ਜਾਣਕਾਰੀਆਂ ਮੰਗੋ।",100]},
+{id:"b1-4",lv:"B1",t:["Convincing someone (TEF B)","ਕਿਸੇ ਨੂੰ ਮਨਾਉਣਾ (TEF B)"],
+v:[["Tu devrais…","You should…","ਤੈਨੂੰ … ਚਾਹੀਦਾ ਹੈ"],["Imagine…","Imagine…","ਜ਼ਰਾ ਸੋਚ…"],["Ça vaut la peine","It's worth it","ਇਹ ਲਾਹੇਵੰਦ ਹੈ"],["Je te comprends, mais…","I understand, but…","ਮੈਂ ਸਮਝਦਾ/ਸਮਝਦੀ ਹਾਂ, ਪਰ…"],["en plus","what's more","ਇਸ ਤੋਂ ਇਲਾਵਾ"],["si tu viens, tu pourras…","if you come, you'll be able to…","ਜੇ ਤੂੰ ਆਵੇਂ, ਤਾਂ ਤੂੰ … ਸਕੇਂਗਾ/ਸਕੇਂਗੀ"]],
+g:["Advice and persuasion use the conditional: tu devrais, ce serait génial, tu pourrais. Hypothesis: si + present → future (Si tu viens, tu rencontreras des gens). Answer objections: Je te comprends, mais… / Justement, c'est pour ça que…","ਸਲਾਹ ਅਤੇ ਮਨਾਉਣ ਲਈ conditional: tu devrais, ce serait génial, tu pourrais। ਸ਼ਰਤ: si + ਵਰਤਮਾਨ → ਭਵਿੱਖ (Si tu viens, tu rencontreras des gens)। ਇਤਰਾਜ਼ਾਂ ਦਾ ਜਵਾਬ: Je te comprends, mais… / Justement, c'est pour ça que…",["Tu devrais essayer au moins une fois.","Si tu t'inscris, tu progresseras vite.","Ce serait une belle expérience."]],
+L:[["Je sais que tu es fatigué, mais ce cours de cuisine serait parfait pour toi : c'est seulement deux heures par semaine et tu rencontrerais des gens.","What argument does she use?","ਉਹ ਕਿਹੜੀ ਦਲੀਲ ਦਿੰਦੀ ਹੈ?",["c'est gratuit","on rencontre des gens","c'est en ligne"],1],["Bon, d'accord, tu m'as convaincu. Je vais m'inscrire !","Is he convinced?","ਕੀ ਉਹ ਮੰਨ ਗਿਆ?",["Oui","Non"],0]],
+S:["Tu devrais venir avec moi, ce serait une excellente occasion de pratiquer ton français.","Je te comprends, mais si tu essaies une fois, tu vas sûrement aimer."],
+P:["Convince a friend to volunteer with you on Saturdays. Answer their objections: no time, too tired, French not good enough.","ਕਿਸੇ ਦੋਸਤ ਨੂੰ ਸ਼ਨੀਵਾਰ ਨੂੰ ਤੁਹਾਡੇ ਨਾਲ ਵਲੰਟੀਅਰ ਕਰਨ ਲਈ ਮਨਾਓ। ਉਸਦੇ ਇਤਰਾਜ਼ਾਂ ਦਾ ਜਵਾਬ ਦਿਓ: ਸਮਾਂ ਨਹੀਂ, ਬਹੁਤ ਥੱਕਿਆ ਹੋਇਆ, ਫ੍ਰੈਂਚ ਚੰਗੀ ਨਹੀਂ।"],
+R:["Devenez bénévole à la Banque alimentaire ! Trois heures par mois suffisent. Vous gagnerez une expérience canadienne, de nouvelles amitiés et une lettre de référence après six mois d'engagement.",[["What is the minimum time?","ਘੱਟੋ-ਘੱਟ ਕਿੰਨਾ ਸਮਾਂ?",["3 h par semaine","3 h par mois","6 h par mois"],1],["What do you get after six months?","ਛੇ ਮਹੀਨਿਆਂ ਬਾਅਦ ਕੀ ਮਿਲਦਾ ਹੈ?",["un salaire","une lettre de référence","un diplôme"],1]]],
+W:["Write a message to convince a friend to take French classes with you (about 120 words).","ਕਿਸੇ ਦੋਸਤ ਨੂੰ ਤੁਹਾਡੇ ਨਾਲ ਫ੍ਰੈਂਚ ਕਲਾਸਾਂ ਲੈਣ ਲਈ ਮਨਾਉਂਦਾ ਸੁਨੇਹਾ ਲਿਖੋ (ਲਗਭਗ 120 ਸ਼ਬਦ)।",110]},
+{id:"b1-5",lv:"B1",t:["Canadian life and society","ਕੈਨੇਡੀਅਨ ਜੀਵਨ ਅਤੇ ਸਮਾਜ"],
+v:[["l'environnement","the environment","ਵਾਤਾਵਰਨ"],["le recyclage","recycling","ਰੀਸਾਈਕਲਿੰਗ"],["le logement abordable","affordable housing","ਸਸਤਾ ਮਕਾਨ"],["les nouveaux arrivants","newcomers","ਨਵੇਂ ਆਏ ਲੋਕ"],["grâce à / à cause de","thanks to / because of","… ਦੀ ਬਦੌਲਤ / … ਕਾਰਨ"],["de plus en plus","more and more","ਹੋਰ ਵੀ ਜ਼ਿਆਦਾ"]],
+g:["Comparisons: plus / moins / aussi + adjective + que (Toronto est plus cher que Winnipeg). Superlative: le plus, le moins. Irregular: bon → meilleur, bien → mieux. Cause: grâce à (positive), à cause de (negative); consequence: donc, c'est pourquoi.","ਤੁਲਨਾ: plus / moins / aussi + ਵਿਸ਼ੇਸ਼ਣ + que (Toronto est plus cher que Winnipeg)। ਸਭ ਤੋਂ ਵੱਧ: le plus, le moins। ਬੇਨਿਯਮ: bon → meilleur, bien → mieux। ਕਾਰਨ: grâce à (ਚੰਗਾ), à cause de (ਮਾੜਾ); ਨਤੀਜਾ: donc, c'est pourquoi।",["Le métro est plus rapide que le bus.","C'est la meilleure solution.","À cause de la neige, l'école est fermée."]],
+L:[["Selon une étude récente, de plus en plus de jeunes Torontois choisissent le vélo pour aller au travail, surtout grâce aux nouvelles pistes cyclables.","Why are more people cycling?","ਹੋਰ ਲੋਕ ਸਾਈਕਲ ਕਿਉਂ ਚਲਾ ਰਹੇ ਹਨ?",["l'essence est chère","les nouvelles pistes cyclables","le métro est fermé"],1],["Cependant, beaucoup de cyclistes trouvent que l'hiver reste un problème important.","What remains a problem?","ਕੀ ਅਜੇ ਵੀ ਸਮੱਸਿਆ ਹੈ?",["l'hiver","le prix","la sécurité"],0]],
+S:["Le logement est de plus en plus cher dans les grandes villes canadiennes.","Grâce aux programmes communautaires, les nouveaux arrivants trouvent du travail plus facilement."],
+P:["What is the biggest challenge for newcomers in Canada? Give your opinion with reasons and examples for 2 to 3 minutes.","ਕੈਨੇਡਾ ਵਿੱਚ ਨਵੇਂ ਆਏ ਲੋਕਾਂ ਲਈ ਸਭ ਤੋਂ ਵੱਡੀ ਚੁਣੌਤੀ ਕੀ ਹੈ? 2 ਤੋਂ 3 ਮਿੰਟ ਕਾਰਨਾਂ ਅਤੇ ਉਦਾਹਰਨਾਂ ਨਾਲ ਆਪਣੀ ਰਾਏ ਦਿਓ।"],
+R:["La Ville de Toronto lance un nouveau programme de compost pour les immeubles. Chaque logement recevra un bac vert gratuit. L'objectif : réduire de 30 % les déchets envoyés au dépotoir d'ici 2030.",[["What will residents receive?","ਵਸਨੀਕਾਂ ਨੂੰ ਕੀ ਮਿਲੇਗਾ?",["un bac vert","un vélo","une réduction de taxe"],0],["What is the goal?","ਟੀਚਾ ਕੀ ਹੈ?",["réduire les déchets de 30 %","recycler 100 %","fermer le dépotoir"],0]]],
+W:["Write a letter to your city councillor about a problem in your neighbourhood and propose a solution (about 150 words).","ਆਪਣੇ ਇਲਾਕੇ ਦੀ ਕਿਸੇ ਸਮੱਸਿਆ ਬਾਰੇ ਸਿਟੀ ਕੌਂਸਲਰ ਨੂੰ ਚਿੱਠੀ ਲਿਖੋ ਅਤੇ ਹੱਲ ਸੁਝਾਓ (ਲਗਭਗ 150 ਸ਼ਬਦ)।",140]},
+{id:"b2-1",lv:"B2",t:["Debate and argument","ਬਹਿਸ ਅਤੇ ਦਲੀਲਾਂ"],
+v:[["Il est indéniable que…","It is undeniable that…","ਇਹ ਗੱਲ ਨਕਾਰੀ ਨਹੀਂ ਜਾ ਸਕਦੀ ਕਿ…"],["en revanche","on the other hand","ਦੂਜੇ ਪਾਸੇ"],["bien que + subjonctif","although","ਭਾਵੇਂ ਕਿ"],["nuancer","to qualify, add nuance","ਗੱਲ ਨੂੰ ਸੰਤੁਲਿਤ ਕਰਨਾ"],["un enjeu","an issue, what is at stake","ਮੁੱਦਾ"],["il convient de…","it is appropriate to…","ਇਹ ਉਚਿਤ ਹੈ ਕਿ…"]],
+g:["The subjunctive follows necessity, doubt, emotion and some conjunctions: Il faut que tu viennes. Je doute qu'il ait raison. Bien qu'il soit tard… Pour que tout le monde comprenne…","Subjunctive ਲੋੜ, ਸ਼ੱਕ, ਭਾਵਨਾ ਅਤੇ ਕੁਝ ਜੋੜਨ ਵਾਲੇ ਸ਼ਬਦਾਂ ਤੋਂ ਬਾਅਦ ਆਉਂਦਾ ਹੈ: Il faut que tu viennes। Je doute qu'il ait raison। Bien qu'il soit tard… Pour que tout le monde comprenne…",["Il faut que le gouvernement agisse.","Bien que ce soit cher, c'est utile.","Je doute que ce soit la solution."]],
+L:[["Bien que l'intelligence artificielle facilite certaines tâches, il convient de s'interroger sur ses effets sur l'emploi.","What is the concern?","ਚਿੰਤਾ ਕੀ ਹੈ?",["la santé","l'emploi","l'école"],1],["En revanche, de nouveaux métiers apparaissent chaque année dans le secteur technologique.","What is the positive side?","ਚੰਗਾ ਪੱਖ ਕੀ ਹੈ?",["de nouveaux métiers","des salaires plus bas","moins de travail"],0]],
+S:["Bien que le télétravail présente des avantages, il est indispensable de préserver les liens sociaux.","Il faut que les gouvernements investissent davantage dans le transport collectif."],
+P:["Should public transit be free? Present both sides, then defend your position (3 minutes).","ਕੀ ਪਬਲਿਕ ਟ੍ਰਾਂਸਪੋਰਟ ਮੁਫ਼ਤ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ? ਦੋਵੇਂ ਪੱਖ ਦੱਸੋ, ਫਿਰ ਆਪਣੀ ਰਾਏ ਦਾ ਬਚਾਅ ਕਰੋ (3 ਮਿੰਟ)।"],
+R:["Le prix des loyers a augmenté de 40 % en cinq ans. Si certains accusent l'immigration, les économistes rappellent que l'offre de logements neufs n'a pas suivi la croissance démographique, faute de terrains disponibles et de main-d'œuvre.",[["What is the main cause according to economists?","ਅਰਥਸ਼ਾਸਤਰੀਆਂ ਮੁਤਾਬਕ ਮੁੱਖ ਕਾਰਨ ਕੀ ਹੈ?",["l'immigration seule","le manque de logements neufs","les taux d'intérêt"],1],["Why has supply not kept up?","ਸਪਲਾਈ ਪਿੱਛੇ ਕਿਉਂ ਰਹਿ ਗਈ?",["faute de terrains et de main-d'œuvre","trop de taxes","trop de touristes"],0]]],
+W:["Argumentative essay: Do social networks do more harm than good? (about 200 words)","ਦਲੀਲ ਭਰਿਆ ਲੇਖ: ਕੀ ਸੋਸ਼ਲ ਮੀਡੀਆ ਫਾਇਦੇ ਨਾਲੋਂ ਨੁਕਸਾਨ ਵੱਧ ਕਰਦਾ ਹੈ? (ਲਗਭਗ 200 ਸ਼ਬਦ)",180]},
+{id:"b2-2",lv:"B2",t:["Professional French","ਪੇਸ਼ੇਵਰ ਫ੍ਰੈਂਚ"],
+v:[["donner suite à","to follow up on","ਅਗਲੀ ਕਾਰਵਾਈ ਕਰਨਾ"],["une échéance","a deadline","ਆਖਰੀ ਤਾਰੀਖ"],["mettre en œuvre","to implement","ਲਾਗੂ ਕਰਨਾ"],["Je vous saurais gré de…","I would be grateful if you…","ਮੈਂ ਧੰਨਵਾਦੀ ਹੋਵਾਂਗਾ/ਹੋਵਾਂਗੀ ਜੇ ਤੁਸੀਂ…"],["un compte rendu","a report, minutes","ਰਿਪੋਰਟ"],["Veuillez agréer…","formal letter closing","ਰਸਮੀ ਚਿੱਠੀ ਦਾ ਅੰਤ"]],
+g:["Formal register: polite conditional (Je souhaiterais), passive voice (Le projet a été approuvé par la direction), and relative pronouns dont and lequel (le dossier dont je vous ai parlé, la raison pour laquelle…).","ਰਸਮੀ ਭਾਸ਼ਾ: ਆਦਰਯੋਗ conditional (Je souhaiterais), passive voice (Le projet a été approuvé par la direction), ਅਤੇ relative ਪੜਨਾਂਵ dont ਅਤੇ lequel (le dossier dont je vous ai parlé, la raison pour laquelle…)।",["Le rapport a été envoyé hier.","Voici le document dont vous avez besoin.","Je souhaiterais obtenir une formation."]],
+L:[["Suite à notre réunion, le projet sera mis en œuvre dès le mois de mars, sous réserve de l'approbation du budget.","What is the condition?","ਸ਼ਰਤ ਕੀ ਹੈ?",["l'approbation du budget","l'accord du client","une embauche"],0],["La date d'échéance pour vos commentaires est vendredi midi.","What is the deadline?","ਆਖਰੀ ਤਾਰੀਖ ਕੀ ਹੈ?",["jeudi midi","vendredi midi","lundi"],1]],
+S:["Je vous remercie de votre message et je reviens vers vous dans les plus brefs délais.","Le rapport dont nous avons parlé sera envoyé à l'ensemble de l'équipe."],
+P:["Present a project you worked on to a team: context, your role, results and lessons learned (3 minutes).","ਟੀਮ ਅੱਗੇ ਆਪਣੇ ਕਿਸੇ ਪ੍ਰੋਜੈਕਟ ਬਾਰੇ ਦੱਸੋ: ਪਿਛੋਕੜ, ਤੁਹਾਡੀ ਭੂਮਿਕਾ, ਨਤੀਜੇ ਅਤੇ ਸਬਕ (3 ਮਿੰਟ)।"],
+R:["À tous les employés : en raison des travaux de rénovation, le stationnement souterrain sera inaccessible du 3 au 17 avril. Nous vous encourageons à privilégier le transport en commun ; les laissez-passer temporaires seront remboursés sur présentation des reçus.",[["Why is the parking closed?","ਪਾਰਕਿੰਗ ਕਿਉਂ ਬੰਦ ਹੈ?",["rénovation","déménagement","neige"],0],["What will be reimbursed?","ਕਿਸ ਦੇ ਪੈਸੇ ਵਾਪਸ ਮਿਲਣਗੇ?",["l'essence","les laissez-passer","les taxis"],1]]],
+W:["Write a formal email to your manager asking for training, and explain how it benefits the company (about 180 words).","ਆਪਣੇ ਮੈਨੇਜਰ ਨੂੰ ਸਿਖਲਾਈ ਲਈ ਰਸਮੀ ਈਮੇਲ ਲਿਖੋ ਅਤੇ ਦੱਸੋ ਕਿ ਇਸ ਨਾਲ ਕੰਪਨੀ ਨੂੰ ਕੀ ਫਾਇਦਾ ਹੈ (ਲਗਭਗ 180 ਸ਼ਬਦ)।",170]},
+{id:"c1-1",lv:"C1",t:["Nuance and abstract topics","ਬਾਰੀਕੀ ਅਤੇ ਅਮੂਰਤ ਵਿਸ਼ੇ"],
+v:[["force est de constater que…","one has to acknowledge that…","ਇਹ ਮੰਨਣਾ ਪੈਂਦਾ ਹੈ ਕਿ…"],["à l'instar de…","like, following the example of…","… ਵਾਂਗ"],["ne serait-ce que…","if only, even just…","ਭਾਵੇਂ ਸਿਰਫ਼…"],["un paradoxe","a paradox","ਵਿਰੋਧਾਭਾਸ"],["remettre en question","to call into question","ਸਵਾਲ ਖੜ੍ਹਾ ਕਰਨਾ"],["s'avérer","to turn out to be","ਸਾਬਤ ਹੋਣਾ"]],
+g:["Advanced concession: quoique / encore que + subjunctive, si + adjective + soit-il (Si séduisante soit-elle…), avoir beau + infinitive (J'ai beau essayer, je n'y arrive pas). Nominalisation makes style denser: les prix augmentent → l'augmentation des prix.","ਉੱਚ ਪੱਧਰੀ ਰਿਆਇਤ: quoique / encore que + subjunctive, si + ਵਿਸ਼ੇਸ਼ਣ + soit-il (Si séduisante soit-elle…), avoir beau + infinitive (J'ai beau essayer, je n'y arrive pas)। ਨਾਂਵੀਕਰਨ ਸ਼ੈਲੀ ਨੂੰ ਸੰਘਣਾ ਬਣਾਉਂਦਾ ਹੈ: les prix augmentent → l'augmentation des prix।",["J'ai beau relire, je ne comprends pas.","Quoiqu'il soit fatigué, il continue.","La hausse des loyers inquiète les familles."]],
+L:[["Force est de constater que, à l'instar de nombreuses métropoles, Toronto peine à concilier croissance économique et qualité de vie.","What does Toronto struggle with?","ਟੋਰਾਂਟੋ ਨੂੰ ਕਿਸ ਗੱਲ ਵਿੱਚ ਮੁਸ਼ਕਲ ਹੈ?",["concilier croissance et qualité de vie","attirer des touristes","réduire les impôts"],0],["Paradoxalement, plus on construit d'autoroutes, plus la circulation augmente.","What is the paradox?","ਵਿਰੋਧਾਭਾਸ ਕੀ ਹੈ?",["plus d'autoroutes, plus de circulation","moins de voitures","plus de trains"],0]],
+S:["J'ai beau relire ce texte, certaines nuances m'échappent encore.","Si séduisante soit-elle, cette solution s'avère difficile à mettre en œuvre."],
+P:["Discuss: Is Canadian multiculturalism a model for other countries? Add nuance, counter-arguments and a conclusion (4 minutes).","ਚਰਚਾ ਕਰੋ: ਕੀ ਕੈਨੇਡੀਅਨ ਬਹੁ-ਸੱਭਿਆਚਾਰਵਾਦ ਦੂਜੇ ਦੇਸ਼ਾਂ ਲਈ ਮਿਸਾਲ ਹੈ? ਬਾਰੀਕੀ, ਉਲਟ ਦਲੀਲਾਂ ਅਤੇ ਸਿੱਟਾ ਦਿਓ (4 ਮਿੰਟ)।"],
+R:["La notion de bilinguisme officiel recouvre une réalité contrastée : si les institutions fédérales offrent leurs services dans les deux langues, la vitalité du français hors Québec dépend largement du dynamisme des communautés et de l'immigration francophone.",[["How is the reality described?","ਹਕੀਕਤ ਨੂੰ ਕਿਵੇਂ ਦੱਸਿਆ ਗਿਆ ਹੈ?",["uniforme","contrastée","simple"],1],["What does French outside Québec depend on?","ਕਿਊਬੈਕ ਤੋਂ ਬਾਹਰ ਫ੍ਰੈਂਚ ਕਿਸ 'ਤੇ ਨਿਰਭਰ ਕਰਦੀ ਹੈ?",["les communautés et l'immigration francophone","le gouvernement seulement","les écoles anglaises"],0]]],
+W:["Write a synthesis (about 250 words) on the role of languages in integration in Canada.","ਕੈਨੇਡਾ ਵਿੱਚ ਏਕੀਕਰਨ ਵਿੱਚ ਭਾਸ਼ਾਵਾਂ ਦੀ ਭੂਮਿਕਾ ਬਾਰੇ ਸਾਰ ਲਿਖੋ (ਲਗਭਗ 250 ਸ਼ਬਦ)।",230]},
+{id:"c1-2",lv:"C1",t:["Media and complex listening","ਮੀਡੀਆ ਅਤੇ ਔਖਾ ਸੁਣਨਾ"],
+v:[["d'après les experts","according to experts","ਮਾਹਰਾਂ ਮੁਤਾਬਕ"],["un bilan","an assessment, results","ਮੁਲਾਂਕਣ"],["en hausse / en baisse","rising / falling","ਵੱਧ ਰਿਹਾ / ਘੱਟ ਰਿਹਾ"],["les retombées","the effects, fallout","ਨਤੀਜੇ"],["il n'en demeure pas moins que…","the fact remains that…","ਫਿਰ ਵੀ ਇਹ ਸੱਚ ਹੈ ਕਿ…"],["un tournant","a turning point","ਮੋੜ"]],
+g:["Reported speech shifts tenses: Il a dit : « Je viendrai » → Il a affirmé qu'il viendrait. The journalistic conditional marks unconfirmed facts: La ministre aurait démissionné (reportedly resigned). Plus-que-parfait = action before another past action.","ਅਸਿੱਧੇ ਕਥਨ ਵਿੱਚ ਕਾਲ ਬਦਲਦੇ ਹਨ: Il a dit : « Je viendrai » → Il a affirmé qu'il viendrait। ਖ਼ਬਰਾਂ ਵਾਲਾ conditional ਅਪੁਸ਼ਟ ਗੱਲਾਂ ਦੱਸਦਾ ਹੈ: La ministre aurait démissionné (ਕਥਿਤ ਤੌਰ 'ਤੇ ਅਸਤੀਫ਼ਾ ਦਿੱਤਾ)। Plus-que-parfait = ਕਿਸੇ ਹੋਰ ਬੀਤੀ ਘਟਨਾ ਤੋਂ ਪਹਿਲਾਂ ਦੀ ਕਾਰਵਾਈ।",["Il a annoncé qu'il partirait.","Le suspect aurait quitté le pays.","Quand je suis arrivé, le train était déjà parti."]],
+L:[["Selon des sources proches du dossier, la ministre aurait l'intention de présenter un nouveau projet de loi sur le logement dès l'automne.","Is the information confirmed?","ਕੀ ਜਾਣਕਾਰੀ ਪੱਕੀ ਹੈ?",["confirmée","pas confirmée (conditionnel)","démentie"],1],["Le chômage est en légère baisse ce trimestre, mais il n'en demeure pas moins que les jeunes restent les plus touchés.","Who is most affected?","ਸਭ ਤੋਂ ਵੱਧ ਪ੍ਰਭਾਵਿਤ ਕੌਣ ਹੈ?",["les aînés","les jeunes","les femmes"],1]],
+S:["Les experts ont affirmé que les retombées économiques se feraient sentir à long terme.","Ce sommet pourrait marquer un tournant dans la lutte contre les changements climatiques."],
+P:["Summarize a recent news story you heard and give your critical analysis (3 to 4 minutes).","ਹਾਲ ਹੀ ਵਿੱਚ ਸੁਣੀ ਕਿਸੇ ਖ਼ਬਰ ਦਾ ਸਾਰ ਦੱਸੋ ਅਤੇ ਉਸਦਾ ਆਲੋਚਨਾਤਮਕ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ (3 ਤੋਂ 4 ਮਿੰਟ)।"],
+R:["D'après le dernier bilan, les ventes de voitures électriques sont en hausse de 25 %. Toutefois, l'insuffisance des bornes de recharge en région freine encore leur adoption, notamment chez les ménages ruraux.",[["How have sales changed?","ਵਿਕਰੀ ਵਿੱਚ ਕੀ ਬਦਲਾਅ ਆਇਆ?",["+25 %","-25 %","stables"],0],["What is slowing adoption?","ਅਪਣਾਉਣ ਦੀ ਰਫ਼ਤਾਰ ਕਿਸ ਕਾਰਨ ਹੌਲੀ ਹੈ?",["le prix","le manque de bornes en région","la pollution"],1]]],
+W:["Write a critical review of an article or documentary you saw recently (about 250 words).","ਹਾਲ ਹੀ ਵਿੱਚ ਦੇਖੇ ਕਿਸੇ ਲੇਖ ਜਾਂ ਡਾਕੂਮੈਂਟਰੀ ਦੀ ਆਲੋਚਨਾਤਮਕ ਸਮੀਖਿਆ ਲਿਖੋ (ਲਗਭਗ 250 ਸ਼ਬਦ)।",230]}
+];
+const UBY=Object.fromEntries(U.map(u=>[u.id,u]));
+const LEVELS=["A1","A2","B1","B2","C1"];
+
+const PLAN=[
+[["a1-1","a1-2"],["Sounds, greetings and numbers","ਆਵਾਜ਼ਾਂ, ਸਲਾਮ ਅਤੇ ਨੰਬਰ"],["Introduce yourself and understand numbers, times and dates.","ਆਪਣੀ ਜਾਣ-ਪਛਾਣ ਕਰਾਓ ਅਤੇ ਨੰਬਰ, ਸਮਾਂ ਤੇ ਤਾਰੀਖਾਂ ਸਮਝੋ।"]],
+[["a1-3","a1-4"],["Family, food and shopping","ਪਰਿਵਾਰ, ਖਾਣਾ ਅਤੇ ਖਰੀਦਦਾਰੀ"],["Describe people and buy things politely.","ਲੋਕਾਂ ਦਾ ਵਰਣਨ ਕਰੋ ਅਤੇ ਆਦਰ ਨਾਲ ਚੀਜ਼ਾਂ ਖਰੀਦੋ।"]],
+[["a1-5","a1-6"],["Daily routine and the city","ਰੋਜ਼ਾਨਾ ਰੁਟੀਨ ਅਤੇ ਸ਼ਹਿਰ"],["Talk about your day and ask for directions.","ਆਪਣੇ ਦਿਨ ਬਾਰੇ ਗੱਲ ਕਰੋ ਅਤੇ ਰਾਹ ਪੁੱਛੋ।"]],
+[["a2-1"],["A1 review and the past tense","A1 ਦੁਹਰਾਈ ਅਤੇ ਭੂਤਕਾਲ"],["Tell what you did last weekend for one minute without stopping.","ਬਿਨਾਂ ਰੁਕੇ ਇੱਕ ਮਿੰਟ ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਪਿਛਲੇ ਵੀਕਐਂਡ ਕੀ ਕੀਤਾ।"]],
+[["a2-2","a2-3"],["Housing and health","ਮਕਾਨ ਅਤੇ ਸਿਹਤ"],["Handle a phone call with a landlord or a clinic.","ਮਕਾਨ ਮਾਲਕ ਜਾਂ ਕਲੀਨਿਕ ਨਾਲ ਫ਼ੋਨ 'ਤੇ ਗੱਲ ਕਰ ਸਕੋ।"]],
+[["a2-4","a2-5"],["Work and making plans","ਕੰਮ ਅਤੇ ਯੋਜਨਾਵਾਂ"],["Present your work experience and make plans with friends.","ਆਪਣਾ ਕੰਮ ਦਾ ਤਜਰਬਾ ਦੱਸੋ ਅਤੇ ਦੋਸਤਾਂ ਨਾਲ ਯੋਜਨਾਵਾਂ ਬਣਾਓ।"]],
+[["a2-6"],["Solving problems and A2 review","ਸਮੱਸਿਆਵਾਂ ਹੱਲ ਕਰਨਾ ਅਤੇ A2 ਦੁਹਰਾਈ"],["Complain politely and ask for a solution.","ਆਦਰ ਨਾਲ ਸ਼ਿਕਾਇਤ ਕਰੋ ਅਤੇ ਹੱਲ ਮੰਗੋ।"]],
+[["b1-1","b1-2"],["Opinions and stories","ਰਾਏ ਅਤੇ ਕਹਾਣੀਆਂ"],["Speak for two minutes giving an opinion with reasons.","ਕਾਰਨਾਂ ਨਾਲ ਰਾਏ ਦਿੰਦੇ ਹੋਏ ਦੋ ਮਿੰਟ ਬੋਲੋ।"]],
+[["b1-3"],["Exam task: getting information","ਪ੍ਰੀਖਿਆ ਕੰਮ: ਜਾਣਕਾਰੀ ਲੈਣਾ"],["Ask ten clear questions in a role-play (TEF A, TCF Task 2).","ਰੋਲ-ਪਲੇ ਵਿੱਚ ਦਸ ਸਾਫ਼ ਸਵਾਲ ਪੁੱਛੋ (TEF A, TCF ਕੰਮ 2)।"]],
+[["b1-4"],["Exam task: convincing someone","ਪ੍ਰੀਖਿਆ ਕੰਮ: ਕਿਸੇ ਨੂੰ ਮਨਾਉਣਾ"],["Convince someone and answer their objections (TEF B).","ਕਿਸੇ ਨੂੰ ਮਨਾਓ ਅਤੇ ਉਸਦੇ ਇਤਰਾਜ਼ਾਂ ਦਾ ਜਵਾਬ ਦਿਓ (TEF B)।"]],
+[["b1-5"],["Canadian topics and mock tasks","ਕੈਨੇਡੀਅਨ ਵਿਸ਼ੇ ਅਤੇ ਅਭਿਆਸ ਪ੍ਰੀਖਿਆ"],["Do every exam-style speaking task once with feedback.","ਹਰ ਪ੍ਰੀਖਿਆ ਵਰਗਾ ਬੋਲਣ ਦਾ ਕੰਮ ਫੀਡਬੈਕ ਨਾਲ ਇੱਕ ਵਾਰ ਕਰੋ।"]],
+[[],["Mock tests and weak areas","ਅਭਿਆਸ ਟੈਸਟ ਅਤੇ ਕਮਜ਼ੋਰ ਹਿੱਸੇ"],["Repeat your weakest tasks and take a full practice test.","ਆਪਣੇ ਸਭ ਤੋਂ ਕਮਜ਼ੋਰ ਕੰਮ ਦੁਹਰਾਓ ਅਤੇ ਪੂਰਾ ਅਭਿਆਸ ਟੈਸਟ ਦਿਓ।"]]
+];
+
+const TASKS=[
+{k:"shadow",go:"speak",m:10,t:["Read aloud: play each sentence, then repeat it","ਉੱਚੀ ਪੜ੍ਹੋ: ਹਰ ਵਾਕ ਸੁਣੋ, ਫਿਰ ਦੁਹਰਾਓ"]},
+{k:"listen",go:"listen",m:15,t:["Listening exercises for this week's lesson","ਇਸ ਹਫ਼ਤੇ ਦੇ ਪਾਠ ਦੀਆਂ ਸੁਣਨ ਵਾਲੀਆਂ ਕਸਰਤਾਂ"]},
+{k:"prompt",go:"speak",m:15,t:["One spoken response with feedback","ਫੀਡਬੈਕ ਨਾਲ ਇੱਕ ਬੋਲਿਆ ਜਵਾਬ"]},
+{k:"tutor",go:"tutor",m:10,t:["Conversation with your tutor","ਟਿਊਟਰ ਨਾਲ ਗੱਲਬਾਤ"]},
+{k:"read",go:"read",m:10,t:["One reading text with questions","ਸਵਾਲਾਂ ਨਾਲ ਇੱਕ ਪੜ੍ਹਨ ਵਾਲੀ ਲਿਖਤ"]},
+{k:"write",go:"write",m:10,t:["Short writing task (or 3 times a week)","ਛੋਟਾ ਲਿਖਣ ਦਾ ਕੰਮ (ਜਾਂ ਹਫ਼ਤੇ ਵਿੱਚ 3 ਵਾਰ)"]},
+{k:"review",go:"progress",m:5,t:["Review your recurring mistakes","ਆਪਣੀਆਂ ਵਾਰ-ਵਾਰ ਹੋਣ ਵਾਲੀਆਂ ਗਲਤੀਆਂ ਦੁਹਰਾਓ"]}
+];
+
+const EXAM=[
+{id:"tcf1",n:"TCF Canada, Task 1",mode:"mono",secs:120,t:["Guided interview (2 min): introduce yourself, your family, your work, your hobbies and your plans.","ਨਿਰਦੇਸ਼ਤ ਇੰਟਰਵਿਊ (2 ਮਿੰਟ): ਆਪਣੀ, ਪਰਿਵਾਰ, ਕੰਮ, ਸ਼ੌਕ ਅਤੇ ਯੋਜਨਾਵਾਂ ਦੀ ਜਾਣ-ਪਛਾਣ ਕਰਾਓ।"]},
+{id:"tcf2",n:"TCF Canada, Task 2",mode:"chat",t:["Interaction (5½ min): ask the examiner questions to find out how they spend their weekends.","ਗੱਲਬਾਤ (5½ ਮਿੰਟ): ਪ੍ਰੀਖਿਅਕ ਤੋਂ ਸਵਾਲ ਪੁੱਛ ਕੇ ਪਤਾ ਕਰੋ ਕਿ ਉਹ ਵੀਕਐਂਡ ਕਿਵੇਂ ਬਿਤਾਉਂਦੇ ਹਨ।"]},
+{id:"tcf3",n:"TCF Canada, Task 3",mode:"mono",secs:270,t:["Point of view (4½ min): Should children learn a second language from primary school? Give and justify your opinion.","ਨਜ਼ਰੀਆ (4½ ਮਿੰਟ): ਕੀ ਬੱਚਿਆਂ ਨੂੰ ਪ੍ਰਾਇਮਰੀ ਸਕੂਲ ਤੋਂ ਦੂਜੀ ਭਾਸ਼ਾ ਸਿੱਖਣੀ ਚਾਹੀਦੀ ਹੈ? ਆਪਣੀ ਰਾਏ ਦਿਓ ਅਤੇ ਕਾਰਨ ਦੱਸੋ।"]},
+{id:"tefA",n:"TEF Canada, Section A",mode:"chat",t:["Get information (5 min): you call about an ad for a used bicycle. Ask about ten questions.","ਜਾਣਕਾਰੀ ਲਓ (5 ਮਿੰਟ): ਤੁਸੀਂ ਪੁਰਾਣੀ ਸਾਈਕਲ ਦੇ ਇਸ਼ਤਿਹਾਰ ਬਾਰੇ ਫ਼ੋਨ ਕਰਦੇ ਹੋ। ਲਗਭਗ ਦਸ ਸਵਾਲ ਪੁੱਛੋ।"]},
+{id:"tefB",n:"TEF Canada, Section B",mode:"chat",t:["Convince (10 min): convince a friend to join a French conversation club on weekends, and answer their objections.","ਮਨਾਓ (10 ਮਿੰਟ): ਕਿਸੇ ਦੋਸਤ ਨੂੰ ਵੀਕਐਂਡ 'ਤੇ ਫ੍ਰੈਂਚ ਗੱਲਬਾਤ ਕਲੱਬ ਵਿੱਚ ਆਉਣ ਲਈ ਮਨਾਓ ਅਤੇ ਉਸਦੇ ਇਤਰਾਜ਼ਾਂ ਦਾ ਜਵਾਬ ਦਿਓ।"]}
+];
+
+const SCEN={
+free:{t:["Free conversation","ਖੁੱਲ੍ਹੀ ਗੱਲਬਾਤ"],role:"a friendly French-speaking neighbour in Toronto having a casual chat",start:["Bonjour ! Comment ça va aujourd'hui ? Qu'est-ce que tu as fait ce matin ?","Hello! How are you today? What did you do this morning?","ਸਤ ਸ੍ਰੀ ਅਕਾਲ! ਅੱਜ ਕੀ ਹਾਲ ਹੈ? ਤੁਸੀਂ ਅੱਜ ਸਵੇਰੇ ਕੀ ਕੀਤਾ?"]},
+cafe:{t:["At the café (A1)","ਕੈਫ਼ੇ ਵਿੱਚ (A1)"],role:"a server in a Montréal café taking the learner's order",start:["Bonjour et bienvenue ! Qu'est-ce que je vous sers aujourd'hui ?","Hello and welcome! What can I get you today?","ਜੀ ਆਇਆਂ ਨੂੰ! ਅੱਜ ਤੁਹਾਡੇ ਲਈ ਕੀ ਲਿਆਵਾਂ?"]},
+apt:{t:["Calling a landlord (A2)","ਮਕਾਨ ਮਾਲਕ ਨੂੰ ਫ਼ੋਨ (A2)"],role:"a landlord renting a one-bedroom apartment in Scarborough (1650 $/month, available February 1, near the subway, no pets, parking 75 $ extra); answer the learner's questions",start:["Allô, bonjour ! Vous appelez pour l'appartement ?","Hello! Are you calling about the apartment?","ਹੈਲੋ! ਕੀ ਤੁਸੀਂ ਅਪਾਰਟਮੈਂਟ ਬਾਰੇ ਫ਼ੋਨ ਕਰ ਰਹੇ ਹੋ?"]},
+doc:{t:["At the clinic (A2)","ਕਲੀਨਿਕ ਵਿੱਚ (A2)"],role:"a receptionist then doctor at a walk-in clinic in Toronto asking about symptoms",start:["Bonjour, clinique du quartier. Qu'est-ce qui vous amène aujourd'hui ?","Hello, neighbourhood clinic. What brings you in today?","ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਮੁਹੱਲਾ ਕਲੀਨਿਕ। ਅੱਜ ਤੁਸੀਂ ਕਿਸ ਕਾਰਨ ਆਏ ਹੋ?"]},
+job:{t:["Job interview (A2–B1)","ਨੌਕਰੀ ਦੀ ਇੰਟਰਵਿਊ (A2–B1)"],role:"a hiring manager at a bilingual retail store interviewing the learner for a customer service job",start:["Bonjour, merci d'être venu. Pouvez-vous vous présenter en quelques mots ?","Hello, thank you for coming. Can you introduce yourself briefly?","ਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਆਉਣ ਲਈ ਧੰਨਵਾਦ। ਕੀ ਤੁਸੀਂ ਥੋੜ੍ਹੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਆਪਣੀ ਜਾਣ-ਪਛਾਣ ਕਰਾ ਸਕਦੇ ਹੋ?"]},
+tcf2:{t:["TCF Task 2: ask the examiner","TCF ਕੰਮ 2: ਪ੍ਰੀਖਿਅਕ ਨੂੰ ਪੁੱਛੋ"],role:"a TCF Canada examiner in Task 2. The learner must ask YOU questions about how you spend your weekends; answer briefly and naturally, and do not ask questions back except to invite more questions",start:["Bonjour. Pour cette tâche, vous allez me poser des questions sur mes week-ends. Allez-y !","Hello. For this task, you'll ask me questions about my weekends. Go ahead!","ਸਤ ਸ੍ਰੀ ਅਕਾਲ। ਇਸ ਕੰਮ ਵਿੱਚ ਤੁਸੀਂ ਮੈਨੂੰ ਮੇਰੇ ਵੀਕਐਂਡਾਂ ਬਾਰੇ ਸਵਾਲ ਪੁੱਛੋਗੇ। ਸ਼ੁਰੂ ਕਰੋ!"]},
+tefA:{t:["TEF A: used bicycle ad","TEF A: ਪੁਰਾਣੀ ਸਾਈਕਲ ਦਾ ਇਸ਼ਤਿਹਾਰ"],role:"a person selling a used bicycle (hybrid, 3 years old, 220 $, negotiable a little, lock and lights included, pickup in North York, available evenings). The learner calls to get information; answer only what is asked",start:["Allô ? Oui, bonjour, c'est pour le vélo ?","Hello? Yes, hi, is this about the bike?","ਹੈਲੋ? ਹਾਂ ਜੀ, ਕੀ ਸਾਈਕਲ ਬਾਰੇ ਗੱਲ ਹੈ?"]},
+tefB:{t:["TEF B: convince a friend","TEF B: ਦੋਸਤ ਨੂੰ ਮਨਾਓ"],role:"a friend who is reluctant to join a weekend French conversation club. Raise realistic objections one at a time (no time, tired, shy, cost, French too weak) and only agree after at least four good arguments",start:["Un club de conversation le samedi ? Hmm… je ne sais pas, j'ai déjà beaucoup de choses à faire.","A conversation club on Saturdays? Hmm… I don't know, I already have a lot to do.","ਸ਼ਨੀਵਾਰ ਨੂੰ ਗੱਲਬਾਤ ਕਲੱਬ? ਹੰ… ਪਤਾ ਨਹੀਂ, ਮੇਰੇ ਕੋਲ ਪਹਿਲਾਂ ਹੀ ਬਹੁਤ ਕੰਮ ਹਨ।"]}
+};
+
+const MTIPS={
+grammar:["Reread the grammar point of your current lesson and write five sentences with it.","ਆਪਣੇ ਮੌਜੂਦਾ ਪਾਠ ਦਾ ਵਿਆਕਰਨ ਦੁਬਾਰਾ ਪੜ੍ਹੋ ਅਤੇ ਉਸ ਨਾਲ ਪੰਜ ਵਾਕ ਲਿਖੋ।"],
+vocabulary:["Say each key word aloud in your own sentence, and review them again tomorrow.","ਹਰ ਮੁੱਖ ਸ਼ਬਦ ਨੂੰ ਆਪਣੇ ਵਾਕ ਵਿੱਚ ਉੱਚੀ ਬੋਲੋ, ਅਤੇ ਕੱਲ੍ਹ ਫਿਰ ਦੁਹਰਾਓ।"],
+spelling:["Copy the corrected versions by hand and watch the accents (é, è, à, ç).","ਸੁਧਾਰੇ ਹੋਏ ਵਾਕ ਹੱਥ ਨਾਲ ਲਿਖੋ ਅਤੇ ਐਕਸੈਂਟਾਂ (é, è, à, ç) ਦਾ ਧਿਆਨ ਰੱਖੋ।"],
+pronunciation:["Shadow the read-aloud sentences at slow speed, then at normal speed.","ਉੱਚੀ ਪੜ੍ਹਨ ਵਾਲੇ ਵਾਕ ਪਹਿਲਾਂ ਹੌਲੀ ਅਤੇ ਫਿਰ ਆਮ ਰਫ਼ਤਾਰ 'ਤੇ ਸੁਣ ਕੇ ਦੁਹਰਾਓ।"],
+structure:["Use the pattern idea, because, example, so. Practise it with the opinion tasks.","ਇਹ ਢਾਂਚਾ ਵਰਤੋ: ਵਿਚਾਰ, ਕਿਉਂਕਿ, ਉਦਾਹਰਨ, ਇਸ ਲਈ। ਰਾਏ ਵਾਲੇ ਕੰਮਾਂ ਨਾਲ ਅਭਿਆਸ ਕਰੋ।"]};
+const STIPS={
+speak:["Do one spoken response and one tutor conversation every day, and redo the exam tasks.","ਹਰ ਰੋਜ਼ ਇੱਕ ਬੋਲਿਆ ਜਵਾਬ ਅਤੇ ਇੱਕ ਟਿਊਟਰ ਗੱਲਬਾਤ ਕਰੋ, ਅਤੇ ਪ੍ਰੀਖਿਆ ਵਾਲੇ ਕੰਮ ਦੁਹਰਾਓ।"],
+listen:["Play each audio twice: first without the text, then with it. Add 10 minutes of easy French news daily.","ਹਰ ਆਡੀਓ ਦੋ ਵਾਰ ਸੁਣੋ: ਪਹਿਲਾਂ ਲਿਖਤ ਤੋਂ ਬਿਨਾਂ, ਫਿਰ ਲਿਖਤ ਨਾਲ। ਹਰ ਰੋਜ਼ 10 ਮਿੰਟ ਆਸਾਨ ਫ੍ਰੈਂਚ ਖ਼ਬਰਾਂ ਸੁਣੋ।"],
+read:["Read one short text daily and use Explain hard words on new vocabulary.","ਹਰ ਰੋਜ਼ ਇੱਕ ਛੋਟੀ ਲਿਖਤ ਪੜ੍ਹੋ ਅਤੇ ਨਵੇਂ ਸ਼ਬਦਾਂ ਲਈ 'ਔਖੇ ਸ਼ਬਦ ਸਮਝਾਓ' ਵਰਤੋ।"],
+write:["Write three times a week, then copy out the corrected version.","ਹਫ਼ਤੇ ਵਿੱਚ ਤਿੰਨ ਵਾਰ ਲਿਖੋ, ਫਿਰ ਸੁਧਾਰਿਆ ਹੋਇਆ ਰੂਪ ਦੁਬਾਰਾ ਲਿਖੋ।"]};
+
+const RES=[
+["TV5Monde: Apprendre le français","https://apprendre.tv5monde.com/","Free video exercises sorted by level A1 to C1.","A1 ਤੋਂ C1 ਤੱਕ ਪੱਧਰ ਮੁਤਾਬਕ ਮੁਫ਼ਤ ਵੀਡੀਓ ਕਸਰਤਾਂ।"],
+["RFI: Français facile","https://francaisfacile.rfi.fr/","Daily news in easy French with transcripts, ideal for listening.","ਆਸਾਨ ਫ੍ਰੈਂਚ ਵਿੱਚ ਰੋਜ਼ਾਨਾ ਖ਼ਬਰਾਂ ਅਤੇ ਲਿਖਤਾਂ, ਸੁਣਨ ਲਈ ਵਧੀਆ।"],
+["TEF Canada (official)","https://www.lefrancaisdesaffaires.fr/en/candidate/test-evaluation-francais/tef-canada/results/","Test format and results from the organizer.","ਪ੍ਰਬੰਧਕਾਂ ਵੱਲੋਂ ਟੈਸਟ ਦਾ ਢਾਂਚਾ ਅਤੇ ਨਤੀਜੇ।"],
+["TCF Canada (official)","https://www.france-education-international.fr/test/tcf-canada","Test format and sample tasks.","ਟੈਸਟ ਦਾ ਢਾਂਚਾ ਅਤੇ ਨਮੂਨਾ ਕੰਮ।"],
+["IRCC test equivalency charts","https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/standard-requirements/language-requirements/test-equivalency-charts.html","How TEF and TCF scores convert to CLB.","TEF ਅਤੇ TCF ਅੰਕ CLB ਵਿੱਚ ਕਿਵੇਂ ਬਦਲਦੇ ਹਨ।"]];
+
+const SKILLS=["speak","listen","read","write"];
+const SKC={speak:"#e0322b",listen:"#2f6fe4",read:"#0f9d8a",write:"#8a4fd6"};
+const LF={A1:.55,A2:.8,B1:1,B2:1.1,C1:1.15};
+const TARGET={speak:150,listen:110,read:70,write:60};
+const MINW={A1:25,A2:60,B1:110,B2:180,C1:230};
+
+/* ---------- state ---------- */
+const KEY="parlons.v1";
+const fresh=()=>({v:1,ui:"en",level:"A1",start:today(),done:{},att:[],mis:{},mlog:[],day:{},manual:{},auto:true,upd:0});
+let S=fresh();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(fresh(),JSON.parse(raw))}catch(e){}
+const V={view:"today",open:null,unit:null,ans:{},res:{},fb:{},gen:{},drafts:{},dur:{},chat:null,busy:{},show:{},fbl:{},words:{}};
+let AI=false,aiState="off",micDenied=false;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+const KKEY="parlons.keys";
+let K={prov:"gemini",gkey:"",gmodel:"",ckey:"",cmodel:"claude-opus-5-5",accent:"fr-CA"};
+try{const r=localStorage.getItem(KKEY);if(r)K=Object.assign(K,JSON.parse(r))}catch(e){}
+function saveK(){try{localStorage.setItem(KKEY,JSON.stringify(K))}catch(e){}refreshAI()}
+function refreshAI(){AI=K.prov==="gemini"?!!(K.gkey&&K.gmodel):!!K.ckey;aiState=AI?"ready":"off"}
+refreshAI();
+
+const t=(k,o)=>{let s=(I18N[S.ui]&&I18N[S.ui][k])||I18N.en[k]||k;if(o)for(const x in o)s=s.split("{"+x+"}").join(o[x]);return s};
+const L=p=>Array.isArray(p)?(S.ui==="pa"?p[1]:p[0]):(p?p[S.ui]||p.en:"");
+const pcls=()=>S.ui==="pa"?' class="pa" lang="pa"':"";
+
+function save(){
+  S.upd=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  setSaved();
+}
+function setSaved(){const el=document.getElementById("savedline");if(el)el.textContent=t("savedLocal")}
+
+/* ---------- progress maths ---------- */
+function bump(k){const d=today();S.day[d]=S.day[d]||{};S.day[d][k]=(S.day[d][k]||0)+1;const ks=Object.keys(S.day).sort();while(ks.length>120)delete S.day[ks.shift()]}
+function attempt(skill,lv,score,unit,task){S.att.push([Date.now(),skill,lv,score==null?-1:Math.round(score),unit||""]);if(S.att.length>900)S.att.splice(0,S.att.length-900);bump(task||skill);save()}
+function addMistakes(list){if(!Array.isArray(list))return;for(const m of list.slice(0,8)){const ty=["grammar","vocabulary","spelling","pronunciation","structure"].includes(m.type)?m.type:"grammar";S.mis[ty]=(S.mis[ty]||0)+1;S.mlog.unshift({t:Date.now(),type:ty,wrong:String(m.wrong||"").slice(0,200),right:String(m.right||"").slice(0,200),en:String(m.why_en||"").slice(0,300),pa:String(m.why_pa||"").slice(0,400),ex:String(m.example||"").slice(0,200)})}S.mlog=S.mlog.slice(0,60);save()}
+const partDone=(u,p)=>!!S.done[u+":"+p];
+function markPart(u,p){if(!u||UBY[u]==null)return;if(!S.done[u+":"+p]){S.done[u+":"+p]=1;save()}}
+const unitParts=u=>["listen","speak","read","write"].filter(p=>partDone(u,p)).length;
+function readiness(sk){
+  const a=S.att.filter(x=>x[1]===sk);if(!a.length)return 0;
+  const vol=a.reduce((s,x)=>s+(LF[x[2]]||.5),0);
+  const sc=a.filter(x=>x[3]>=0).slice(-15).map(x=>Math.min(100,x[3]*(LF[x[2]]||.5)));
+  const acc=sc.length?sc.reduce((s,x)=>s+x,0)/sc.length:0;
+  return Math.round(40*Math.min(1,vol/TARGET[sk])+.6*acc);
+}
+const clbOf=r=>r<20?"≤ 2":r<40?"3":r<60?"4":r<80?"4–5":"5+";
+function weekNo(){const d=daysBetween(S.start,today());return d<0?0:Math.floor(d/7)+1}
+function streak(){let n=0;const d=new Date();if(!S.day[dstr(d)])d.setDate(d.getDate()-1);while(S.day[dstr(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function nextUnit(lv){const us=U.filter(u=>u.lv===lv);return us.find(u=>unitParts(u.id)<4)||us[0]}
+function curUnit(){if(!V.unit||!UBY[V.unit]||UBY[V.unit].lv!==S.level)V.unit=nextUnit(S.level).id;return UBY[V.unit]}
+
+/* ---------- audio ---------- */
+let frVoice=null;
+function pickVoice(){try{const vs=speechSynthesis.getVoices();const re=new RegExp("^"+K.accent.replace("-","[-_]"),"i");frVoice=vs.find(v=>re.test(v.lang))||vs.find(v=>/^fr/i.test(v.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function sayFr(text,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=frVoice?frVoice.lang:K.accent;if(frVoice)u.voice=frVoice;u.rate=rate<1?.7:.95;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- AI ---------- */
+function parseJ(txt){let s=String(txt||"");const a=s.indexOf("{"),b=s.lastIndexOf("}");if(a<0||b<a)throw{code:"parse"};return JSON.parse(s.slice(a,b+1))}
+let lastErr="";
+async function askJSON(prompt,tier){
+  if(!AI)throw{code:"unavailable"};
+  try{const txt=K.prov==="gemini"?await callGemini(prompt):await callClaude(prompt,tier);lastErr="";return parseJ(txt)}
+  catch(e){lastErr=(e&&e.message)||String(e&&e.code||e);throw e}
+}
+async function callGemini(prompt){
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(K.gmodel)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":K.gkey},
+    body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{responseMimeType:"application/json",temperature:0.4}})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw{code:r.status,message:(j.error&&j.error.message)||("HTTP "+r.status)};
+  const parts=(((j.candidates||[])[0]||{}).content||{}).parts||[];
+  return parts.map(x=>x.text||"").join("");
+}
+async function callClaude(prompt,tier){
+  const m=K.cmodel||"claude-opus-5-5";
+  const body={model:m,max_tokens:16000,messages:[{role:"user",content:prompt}],output_config:{effort:tier==="quick"?"low":"medium"}};
+  const headers={"Content-Type":"application/json","x-api-key":K.ckey,"anthropic-version":"2026-10-21","anthropic-dangerous-direct-browser-access":"true"};
+  if(m!=="claude-haiku-5-5"){body.fallbacks="default";headers["anthropic-beta"]="server-side-fallback-2026-07-01"}
+  const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers,body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw{code:r.status,message:(j.error&&j.error.message)||("HTTP "+r.status)};
+  if(j.stop_reason==="refusal")throw{code:"refusal",message:"The model declined this request."};
+  return (j.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("");
+}
+async function listGemini(key){
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200",{headers:{"x-goog-api-key":key}});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw{message:(j.error&&j.error.message)||("HTTP "+r.status)};
+  return (j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>m.name.replace(/^models\//,"")).filter(n=>/^gemini/.test(n)&&!/(tts|live|image|audio|embedding|transcribe|translate|robotics|computer)/.test(n));
+}
+function bestGemini(names){
+  const score=n=>{const v=(n.match(/gemini-(\d+(?:\.\d+)?)/)||[])[1];let s=(parseFloat(v)||0)*100;if(/flash/.test(n))s+=50;if(/lite/.test(n))s-=30;if(/pro/.test(n))s-=60;if(/preview|exp/.test(n))s-=20;if(/latest/.test(n))s-=5;return s};
+  return names.slice().sort((a,b)=>score(b)-score(a))[0]||"";
+}
+const BASE=lv=>`You are an expert French tutor with native, C2-level French. You coach an adult learner who lives in Toronto, speaks English and Punjabi, and is preparing for CLB 5 (about CEFR B1) on TEF Canada or TCF Canada. The learner's current level is ${lv}. Be warm, encouraging, precise and practical; explain simply. Every explanation must be written twice: in clear simple English (fields ending _en) and in Punjabi written in Gurmukhi script (fields ending _pa). French words and examples stay in French.`;
+const FB_SCHEMA=`Return ONLY a JSON object, no other text:
+{"score": 0-100 overall for this task at the learner's level,
+ "pronunciation": 0-100 or null, "fluency": 0-100 or null, "accuracy": 0-100,
+ "clb": "estimated CLB for this performance, e.g. CLB 4",
+ "corrected": "the learner's answer rewritten in correct, natural French at their level",
+ "mistakes": [{"type": "grammar|vocabulary|spelling|pronunciation|structure", "wrong": "exact wrong part", "right": "correct form", "why_en": "why it is wrong, under 30 words", "why_pa": "same in Punjabi", "example": "a short correct French example sentence"}],
+ "tips_en": ["2 or 3 specific ways to improve: a targeted exercise, a study tip or a resource"], "tips_pa": ["same tips in Punjabi"],
+ "praise_en": "one sentence of specific encouragement", "praise_pa": "same in Punjabi"}
+List at most 6 mistakes, most important first. If there are none, return an empty list.`;
+function spokenNote(key){const d=V.dur[key];const txt=V.drafts[key]||"";const w=wc(txt);
+  if(!d)return "The answer was typed, so set pronunciation and fluency to null; spelling mistakes count.";
+  return `The answer was SPOKEN and transcribed by speech recognition. Ignore punctuation and capital letters. Do not report spelling mistakes; if a word looks like a mis-hearing of the intended French word, report it as a likely pronunciation issue (type "pronunciation"), name the sound and give a tip. The learner spoke ${w} words in ${Math.round(d)} seconds (${Math.round(w/(d/60))} words per minute; a natural B1 pace is about 100 to 130). Judge fluency from pace, length and hesitations or repetitions in the transcript.`}
+const wc=s=>(String(s||"").trim().match(/\S+/g)||[]).length;
+
+/* ---------- speech input ---------- */
+let micKey=null,micStart=0,rec=null;
+function micClick(key){
+  if(!SR)return;
+  if(micKey){try{rec&&rec.stop()}catch(e){}return}
+  micKey=key;micStart=Date.now();
+  try{rec=new SR();rec.lang=K.accent;rec.interimResults=true;rec.continuous=true;rec.maxAlternatives=1;
+    rec.onresult=ev=>{let interim="";for(let i=ev.resultIndex;i<ev.results.length;i++){const r=ev.results[i];if(r.isFinal)appendFinal(key,r[0].transcript);else interim+=r[0].transcript}const p=document.getElementById("pt-"+key);if(p)p.textContent=interim};
+    rec.onerror=ev=>{if(ev.error==="not-allowed"||ev.error==="service-not-allowed")micDenied=true};
+    rec.onend=()=>{V.dur[key]=(V.dur[key]||0)+(Date.now()-micStart)/1000;micKey=null;const p=document.getElementById("pt-"+key);if(p)p.textContent="";if(micDenied)render();else micUI()};
+    rec.start();
+  }catch(e){micKey=null}
+  micUI();
+}
+function appendFinal(k,text){if(!text)return;const v=((V.drafts[k]||"")+" "+text.trim()).trim();V.drafts[k]=v;const ta=document.getElementById("ta-"+k);if(ta){ta.value=v;ta.dispatchEvent(new Event("input",{bubbles:true}))}}
+function micUI(){document.querySelectorAll("[data-act=mic]").forEach(b=>{const on=b.dataset.k===micKey;b.classList.toggle("on",on);b.innerHTML=MIC+(on?t("stopBtn"):t("speakBtn"))})}
+
+/* ---------- small renderers ---------- */
+const playBtns=(fr,slow=true)=>`<button class="ghost" data-act="play" data-say="${esc(fr)}">${SPK}${t("play")}</button>${slow?`<button class="ghost" data-act="play" data-say="${esc(fr)}" data-rate="0.75">${t("slow")}</button>`:""}`;
+function mcq(key,q,opts,a,meta){
+  MQ[key]=Object.assign({a,opts},meta);
+  const ch=V.ans[key];const answered=ch!=null;
+  return `<p${pcls()}><b>${esc(q)}</b></p><div class="opts">${opts.map((o,i)=>`<button data-act="ans" data-k="${esc(key)}" data-i="${i}" ${answered?"disabled":""} class="${answered&&i===a?"right":answered&&i===ch?"bad":""}">${esc(o)}</button>`).join("")}</div>${answered?`<p class="small" style="margin-top:8px;color:${ch===a?"var(--ok)":"var(--red)"}"${pcls()}>${ch===a?t("correct"):esc(t("wrongAns",{a:opts[a]}))}</p>`:""}`;
+}
+const MQ={};
+function answerBox(key,ph){
+  const mic=SR&&!micDenied;
+  return `<label class="small mut" for="ta-${esc(key)}"${pcls()}>${t("yourAnswer")}</label>
+  <textarea id="ta-${esc(key)}" data-k="${esc(key)}" placeholder="${esc(ph||"")}" lang="fr">${esc(V.drafts[key]||"")}</textarea>
+  <p class="live" id="pt-${esc(key)}"></p>
+  <div class="row">${mic?`<button class="rec${micKey===key?" on":""}" data-act="mic" data-k="${esc(key)}">${MIC}${micKey===key?t("stopBtn"):t("speakBtn")}</button>`:""}
+  <span class="small mut" id="wc-${esc(key)}">${wc(V.drafts[key])} ${t("words")}</span></div>
+  <p class="small mut"${pcls()}>${mic?t("micHint"):(SR?t("noMic"):t("noSR"))}</p>`;
+}
+function aiNote(){return aiState==="ready"?"":`<p class="note"${pcls()}>${t("aiOff")} <a href="#settings">${t("settings")}</a></p>`}
+function fbCard(key){
+  const f=V.fb[key];if(!f)return "";
+  if(f.loading)return `<div class="fb"><p${pcls()}>${t("thinking")}</p></div>`;
+  if(f.err)return `<div class="fb"><p${pcls()}>${t("aiErr")}</p>${f.msg?`<p class="small mut">${esc(f.msg)}</p>`:""}</div>`;
+  const d=f.data;const lg=V.fbl[key]||S.ui;const P=lg==="pa";
+  const sc=(lbl,v)=>v==null||v===""?"":`<div class="sc"><span class="small"${pcls()}>${lbl}</span><b>${esc(Math.round(Number(v)))}</b></div>`;
+  const mis=Array.isArray(d.mistakes)?d.mistakes:[];
+  const tips=(P?d.tips_pa:d.tips_en)||[];
+  return `<div class="fb">
+  <div class="row" style="justify-content:space-between"><h3${pcls()}>${t("score")}</h3>
+   <div class="seg" style="background:var(--blue2)"><button data-act="fbl" data-k="${esc(key)}" data-v="en" aria-pressed="${!P}" style="color:var(--ink)">EN</button><button class="pa" data-act="fbl" data-k="${esc(key)}" data-v="pa" aria-pressed="${P}" style="color:var(--ink)">ਪੰਜਾਬੀ</button></div></div>
+  <div class="scores">${sc(t("score"),d.score)}${sc(t("pron"),d.pronunciation)}${sc(t("flu"),d.fluency)}${sc(t("acc"),d.accuracy)}${d.clb?`<div class="sc"><span class="small"${pcls()}>${t("est")}</span><b>${esc(d.clb)}</b></div>`:""}</div>
+  <p class="${P?"pa":""}">${esc(P?d.praise_pa:d.praise_en)}</p>
+  ${d.corrected?`<p class="small mut"${pcls()}>${t("corrected")}</p><p class="fr" lang="fr">${esc(d.corrected)} </p><div class="row">${playBtns(d.corrected,false)}</div>`:""}
+  <h3 style="margin-top:14px"${pcls()}>${t("mistakesH")}</h3>
+  ${mis.length?`<ul class="mis">${mis.map(m=>`<li><span class="tag">${esc(t("ty_"+m.type)||m.type)}</span><s lang="fr">${esc(m.wrong)}</s> → <ins lang="fr">${esc(m.right)}</ins><br><span class="${P?"pa":""}">${esc(P?m.why_pa:m.why_en)}</span>${m.example?`<br><i lang="fr">${esc(m.example)}</i>`:""}</li>`).join("")}</ul>`:`<p${pcls()}>${t("noMistakes")}</p>`}
+  ${tips.length?`<h3${pcls()}>${t("tips")}</h3><ul class="${P?"pa":""}">${tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
+  ${d.pronunciation!=null?`<p class="small mut"${pcls()}>${t("pronNote")}</p>`:""}
+  </div>`;
+}
+function unitPicker(){
+  const u=curUnit();
+  return `<div class="row" style="margin-bottom:8px"><label for="upick" class="small mut"${pcls()}>${t("chooseUnit")}</label>
+  <select id="upick" class="f" style="max-width:520px">${U.filter(x=>x.lv===S.level).map(x=>`<option value="${x.id}" ${x.id===u.id?"selected":""}>${esc(x.lv+" · "+L(x.t))}${unitParts(x.id)===4?" ✓":""}</option>`).join("")}</select></div>`;
+}
+const head=(title,sub)=>`<h1${pcls()}>${esc(title)}</h1>${sub?`<p class="mut"${pcls()}>${esc(sub)}</p>`:""}`;
+
+/* ---------- views ---------- */
+function vToday(){
+  const w=weekNo();const tk=S.day[today()]||{};
+  let top;
+  if(w===0)top=`<p class="kick"${pcls()}>${esc(t("notStarted",{d:S.start}))}</p><h1${pcls()}>${esc(L(PLAN[0][1]))}</h1>`;
+  else if(w>12)top=`<p class="kick"${pcls()}>${t("planOver")}</p><h1${pcls()}>${esc(L(PLAN[11][1]))}</h1>`;
+  else{const d=daysBetween(S.start,today())+1;top=`<p class="kick"${pcls()}>${esc(t("week",{w}))} · ${esc(t("day",{d}))}</p><h1${pcls()}>${esc(L(PLAN[w-1][1]))}</h1><p${pcls()}>${esc(L(PLAN[w-1][2]))}</p>`}
+  const pw=PLAN[Math.min(Math.max(w,1),12)-1];
+  const units=(pw[0].length?pw[0]:["b1-3","b1-4","b1-5"]).map(id=>UBY[id]);
+  const rs=SKILLS.map(readiness);const ov=Math.round(rs.reduce((a,b)=>a+b,0)/4);
+  const mins=TASKS.reduce((s,x)=>s+x.m,0);
+  return `<section class="hero">
+   <div>${top}
+    <div class="chips">${units.map(u=>`<button class="chip" data-act="openUnit" data-u="${u.id}">${esc(u.lv+" · "+L(u.t))} <span class="small mut">${unitParts(u.id)}/4</span></button>`).join("")}</div>
+   </div>
+   <div class="ring">${ringSVG(ov)}<p style="margin:6px 0 0"${pcls()}><b>${t("readiness")}</b></p><p class="small mut" style="margin:0"${pcls()}>${t("estCLB")}: ${esc(clbOf(ov))}</p></div>
+  </section>
+  <h2${pcls()}>${t("todayTasks")} <span class="small mut">· ${esc(t("about",{m:mins}))}</span></h2>
+  <ul class="tasks">${TASKS.map(x=>{const on=!!(tk[x.k]||(S.manual[today()]||{})[x.k]);return `<li><button class="tick${on?" on":""}" data-act="tick" data-k="${x.k}" aria-pressed="${on}" aria-label="${esc(L(x.t))}">${on?CHECK:""}</button><div${pcls()}><b>${esc(L(x.t))}</b><br><span class="small mut">${x.m} min</span></div><a class="btn ghost" href="#${x.go}">${t("go")}</a></li>`}).join("")}</ul>
+  <h2${pcls()}>${t("thisWeek")}</h2>
+  <div class="grid">${units.map(unitCard).join("")}</div>
+  <p class="note" style="margin-top:20px"${pcls()}>${t("planNote")}</p>
+  <details style="margin-top:10px"><summary${pcls()}>${t("fullPlan")}</summary>
+   ${PLAN.map((p,i)=>`<div class="wk${i+1===w?" cur":""}"><b${pcls()}>${esc(t("week",{w:i+1}).replace(" / 12","").replace(" of 12",""))}</b><div${pcls()}><b>${esc(L(p[1]))}</b><br><span class="small">${esc(L(p[2]))}</span><br><span class="small mut">${p[0].map(id=>esc(L(UBY[id].t))).join(" · ")||esc(t("examTasks"))}</span></div></div>`).join("")}
+  </details>
+  <details><summary${pcls()}>${t("targets")}</summary>
+   <div class="scroll"><table><thead><tr><th></th><th${pcls()}>${t("sk_listen")}</th><th${pcls()}>${t("sk_speak")}</th><th${pcls()}>${t("sk_read")}</th><th${pcls()}>${t("sk_write")}</th></tr></thead>
+   <tbody><tr><td><b>TCF Canada</b></td><td>369–397</td><td>6</td><td>375–405</td><td>6</td></tr>
+   <tr><td><b>TEF Canada</b><br><span class="small mut">after Dec 10, 2023</span></td><td>352–392</td><td>387–421</td><td>352–392</td><td>330–378</td></tr></tbody></table></div>
+   <p class="small mut"${pcls()}>${t("targetsNote")}</p>
+  </details>
+  <details><summary${pcls()}>${t("resources")}</summary><ul>${RES.map(r=>`<li><a href="${r[1]}" target="_blank" rel="noopener">${esc(r[0])}</a><br><span class="small${S.ui==="pa"?" pa":""}">${esc(S.ui==="pa"?r[3]:r[2])}</span></li>`).join("")}</ul></details>
+  <div class="row" style="margin-top:14px"><label for="startd"${pcls()}>${t("startDate")}</label><input type="date" id="startd" value="${esc(S.start)}" style="max-width:200px"></div>
+  <p class="small mut" id="savedline" style="margin-top:12px"></p>`;
+}
+function ringSVG(v){const r=52,c=2*Math.PI*r;return `<svg width="140" height="140" viewBox="0 0 140 140" role="img" aria-label="${v}"><circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--line)" stroke-width="14"/>${v>0?`<circle cx="70" cy="70" r="${r}" fill="none" stroke="var(--red)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${c*Math.min(v,100)/100} ${c}" transform="rotate(-90 70 70)"/>`:""}<text x="70" y="80" text-anchor="middle" style="font-size:32px;font-weight:800">${v}</text></svg>`}
+function unitCard(u){const n=unitParts(u.id);return `<div class="card"><p class="kick">${u.lv}</p><h3${pcls()}>${esc(L(u.t))}</h3><div class="parts">${["listen","speak","read","write"].map(p=>`<i class="${partDone(u.id,p)?"on":""}" title="${esc(t("sk_"+p))}"></i>`).join("")}</div><p class="small mut"${pcls()}>${esc(t("partsDone",{n}))}</p><button data-act="openUnit" data-u="${u.id}">${t("open")}</button></div>`}
+
+function vLearn(){
+  if(V.open&&UBY[V.open]){const u=UBY[V.open];
+    return `<p><button class="ghost" data-act="closeUnit">←</button></p>
+    <p class="kick">${u.lv}</p>${head(L(u.t))}
+    <div class="parts" style="max-width:360px">${["listen","speak","read","write"].map(p=>`<i class="${partDone(u.id,p)?"on":""}"></i>`).join("")}</div>
+    <h2${pcls()}>${t("vocab")}</h2>
+    <div class="scroll"><table class="vocab stack"><thead><tr><th>Français</th><th>English</th><th class="pa">ਪੰਜਾਬੀ</th><th></th></tr></thead><tbody>
+    ${u.v.map(r=>`<tr><td lang="fr">${esc(r[0])}</td><td>${esc(r[1])}</td><td class="pa" lang="pa">${esc(r[2])}</td><td><button class="ghost" data-act="play" data-say="${esc(r[0].replace(/…/g,""))}" aria-label="${esc(t("play")+" "+r[0])}">${SPK}</button></td></tr>`).join("")}
+    </tbody></table></div>
+    <h2${pcls()}>${t("grammar")}</h2>
+    <div class="card"><p${pcls()}>${esc(L(u.g))}</p><p class="small mut"${pcls()}>${t("examples")}</p>${u.g[2].map(e=>`<div class="row" style="margin-bottom:6px"><button class="ghost" data-act="play" data-say="${esc(e)}" aria-label="${esc(t("play"))}">${SPK}</button><span class="fr" lang="fr">${esc(e)}</span></div>`).join("")}</div>
+    <h2${pcls()}>${t("practise")}</h2>
+    <div class="row">${["listen","speak","read","write"].map(p=>`<button class="${partDone(u.id,p)?"ghost":""}" data-act="goSkill" data-u="${u.id}" data-v="${p}">${partDone(u.id,p)?CHECK:""}${t(p)}</button>`).join("")}</div>`;
+  }
+  return `${head(t("units",{l:S.level}))}
+  <div class="grid">${U.filter(u=>u.lv===S.level).map(unitCard).join("")}</div>
+  <h2${pcls()}>${t("byLevel")}</h2>
+  <div class="row">${LEVELS.map(l=>{const us=U.filter(u=>u.lv===l);const d=us.filter(u=>unitParts(u.id)===4).length;return `<button class="chip${l===S.level?" on":""}" data-act="setLevel" data-v="${l}">${l} · ${d}/${us.length}</button>`}).join("")}</div>`;
+}
+
+function vListen(){
+  const u=curUnit();
+  return `${head(t("listen"),L(u.t))}${unitPicker()}${aiNote()}
+  <div class="card">${u.L.map((it,i)=>{const k="L:"+u.id+":"+i;return `<div class="item"><div class="row">${playBtns(it[0])}<button class="ghost" data-act="show" data-k="${k}">${V.show[k]?t("hideText"):t("showText")}</button></div>${V.show[k]?`<p class="fr" lang="fr" style="margin-top:10px">${esc(it[0])}</p>`:""}${mcq(k,S.ui==="pa"?it[2]:it[1],it[3],it[4],{skill:"listen",lv:u.lv,unit:u.id,part:"listen"})}</div>`}).join("")}</div>
+  ${genBlock("listen",u)}`;
+}
+function vRead(){
+  const u=curUnit();const k="R:"+u.id;
+  return `${head(t("read"),L(u.t))}${unitPicker()}${aiNote()}
+  <div class="card"><p class="fr" lang="fr">${esc(u.R[0])}</p><div class="row">${playBtns(u.R[0],false)}${AI?`<button class="ghost" data-act="explain" data-k="${k}">${t("explainWords")}</button>`:""}</div>${explainBox(k)}
+  ${u.R[1].map((q,i)=>`<div class="item">${mcq(k+":"+i,S.ui==="pa"?q[1]:q[0],q[2],q[3],{skill:"read",lv:u.lv,unit:u.id,part:"read"})}</div>`).join("")}</div>
+  ${genBlock("read",u)}`;
+}
+function explainBox(k){const e=V.res["x:"+k];if(!e)return "";if(e.loading)return `<p class="note"${pcls()}>${t("thinking")}</p>`;if(e.err)return `<p class="note"${pcls()}>${t("aiErr")}</p>`;
+  return `<div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>Français</th><th>${S.ui==="pa"?"ਪੰਜਾਬੀ":"English"}</th></tr></thead><tbody>${(e.words||[]).map(w=>`<tr><td lang="fr"><b>${esc(w.fr)}</b></td><td${pcls()}>${esc(S.ui==="pa"?w.pa:w.en)}</td></tr>`).join("")}</tbody></table></div>`}
+function vSpeak(){
+  const u=curUnit();
+  const pk="P:"+u.id;
+  return `${head(t("speak"),L(u.t))}${unitPicker()}${aiNote()}
+  <h2${pcls()}>${t("readAloud")}</h2><p class="mut"${pcls()}>${t("readAloudHelp")}</p>
+  <div class="card">${u.S.map((s,i)=>readAloudItem("S:"+u.id+":"+i,s,u)).join("")}</div>
+  <h2${pcls()}>${t("respond")}</h2><p class="mut"${pcls()}>${t("respondHelp")}</p>
+  <div class="card"><p${pcls()}><b>${esc(L(u.P))}</b></p>${answerBox(pk)}<div class="row"><button data-act="fbSpeak" data-k="${pk}" data-u="${u.id}" ${V.fb[pk]&&V.fb[pk].loading?"disabled":""}>${t("getFb")}</button></div>${fbCard(pk)}</div>
+  ${genBlock("speak",u)}
+  <h2${pcls()}>${t("examTasks")}</h2><p class="mut"${pcls()}>${t("examNote")}</p>
+  <div class="grid">${EXAM.map(e=>{const k="E:"+e.id;return `<div class="card"><p class="kick">${esc(e.n)}</p><p${pcls()}>${esc(L(e.t))}</p>${e.mode==="chat"?`<button data-act="startChat" data-v="${e.id}">${t("withTutor")}</button>`:`${answerBox(k)}<button data-act="fbExam" data-k="${k}" data-v="${e.id}" ${V.fb[k]&&V.fb[k].loading?"disabled":""}>${t("getFb")}</button>${fbCard(k)}`}</div>`}).join("")}</div>`;
+}
+function readAloudItem(k,s,u){
+  const r=V.res[k];
+  return `<div class="item"><p class="fr" lang="fr">${esc(s)}</p><div class="row">${playBtns(s)}</div>${answerBox(k)}
+  <div class="row"><button data-act="checkRead" data-k="${k}" data-s="${esc(s)}" data-u="${u?u.id:""}" data-lv="${u?u.lv:S.level}">${t("check")}</button></div>
+  ${r?`<div class="note" style="margin-top:10px"><p class="small"${pcls()}><b>${esc(t("matched",{p:r.p}))}</b></p><p class="fr diff" lang="fr">${r.html}</p><p class="small"${pcls()}>${t("missed")}</p></div>`:""}${fbCard(k)}</div>`;
+}
+function vWrite(){
+  const u=curUnit();const k="W:"+u.id;
+  return `${head(t("write"),L(u.t))}${unitPicker()}${aiNote()}
+  <div class="card"><p${pcls()}><b>${esc(L(u.W))}</b></p><p class="small mut"${pcls()}>${esc(t("writeHelp",{n:u.W[2]}))}</p>${writeBox(k)}<button data-act="fbWrite" data-k="${k}" data-u="${u.id}" data-p="${esc(u.W[0])}" ${V.fb[k]&&V.fb[k].loading?"disabled":""}>${t("submit")}</button>${fbCard(k)}</div>
+  ${genBlock("write",u)}`;
+}
+function writeBox(k){return `<textarea id="ta-${esc(k)}" data-k="${esc(k)}" lang="fr" style="min-height:180px">${esc(V.drafts[k]||"")}</textarea><p class="small mut" id="wc-${esc(k)}">${wc(V.drafts[k])} ${t("words")}</p>`}
+
+/* generated exercises */
+function genBlock(skill,u){
+  const g=V.gen[skill];
+  let body="";
+  if(g&&g.loading)body=`<p class="note"${pcls()}>${t("making")}</p>`;
+  else if(g&&g.err)body=`<p class="note"${pcls()}>${t("aiErr")}</p>`;
+  else if(g&&g.d){const d=g.d,id=g.id;
+    if(skill==="listen")body=(d.items||[]).map((it,i)=>{const k="GL:"+id+":"+i;return `<div class="item"><div class="row">${playBtns(it.fr)}<button class="ghost" data-act="show" data-k="${k}">${V.show[k]?t("hideText"):t("showText")}</button></div>${V.show[k]?`<p class="fr" lang="fr" style="margin-top:10px">${esc(it.fr)}</p>`:""}${mcq(k,S.ui==="pa"?it.q_pa:it.q_en,(it.opts||[]).map(String),Number(it.a)||0,{skill:"listen",lv:S.level,unit:u.id})}</div>`}).join("");
+    if(skill==="read")body=`<p class="fr" lang="fr">${esc(d.fr)}</p><div class="row">${playBtns(d.fr||"",false)}</div>`+(d.q||[]).map((q,i)=>`<div class="item">${mcq("GR:"+id+":"+i,S.ui==="pa"?q.pa:q.en,(q.opts||[]).map(String),Number(q.a)||0,{skill:"read",lv:S.level,unit:u.id})}</div>`).join("");
+    if(skill==="speak"){const pk="GP:"+id;body=(d.read||[]).map((s,i)=>readAloudItem("GS:"+id+":"+i,s,null)).join("")+`<div class="item"><p${pcls()}><b>${esc(S.ui==="pa"?d.prompt_pa:d.prompt_en)}</b></p>${answerBox(pk)}<button data-act="fbSpeak" data-k="${pk}" data-u="${u.id}" data-prompt="${esc(d.prompt_en||"")}">${t("getFb")}</button>${fbCard(pk)}</div>`}
+    if(skill==="write"){const k="GW:"+id;body=`<p${pcls()}><b>${esc(S.ui==="pa"?d.pa:d.en)}</b></p><p class="small mut"${pcls()}>${esc(t("writeHelp",{n:d.minW||MINW[S.level]}))}</p>${writeBox(k)}<button data-act="fbWrite" data-k="${k}" data-u="${u.id}" data-p="${esc(d.en||"")}">${t("submit")}</button>${fbCard(k)}`}
+  }
+  return AI?`<h2${pcls()}>${t("aiTask")}</h2><div class="card">${body}<div class="row" style="margin-top:10px"><button class="ghost" data-act="gen" data-v="${skill}" ${g&&g.loading?"disabled":""}>${t("newEx")}</button></div></div>`:"";
+}
+async function generate(skill){
+  const u=curUnit();const lv=S.level;const id=Date.now().toString(36);
+  V.gen[skill]={loading:true};render();
+  const topic=`${u.t[0]} (grammar focus: ${u.g[0].slice(0,140)})`;
+  const ask={
+   listen:`Create 3 NEW listening comprehension items for level ${lv} on the topic "${topic}". Each item is a natural spoken French text of ${lv==="A1"?"1 or 2 short sentences":lv==="A2"?"2 or 3 sentences":"3 to 5 sentences"}, set in everyday Canadian life (announcements, voicemails, short dialogues, radio). Return ONLY JSON: {"items":[{"fr":"text","q_en":"question in English","q_pa":"same question in Punjabi (Gurmukhi)","opts":["3 short answer options in French"],"a":index of correct option}]}`,
+   read:`Create 1 NEW reading text for level ${lv} on the topic "${topic}", about ${({A1:50,A2:90,B1:150,B2:220,C1:280})[lv]} words, in a realistic Canadian format (ad, email, notice, article, forum post). Return ONLY JSON: {"fr":"the text","q":[{"en":"question in English","pa":"same question in Punjabi (Gurmukhi)","opts":["3 short options in French"],"a":index}]} with 3 questions.`,
+   speak:`Create a NEW speaking practice set for level ${lv} on the topic "${topic}": 2 natural sentences to read aloud that use the grammar focus, and 1 open speaking prompt like a TEF/TCF Canada task. Return ONLY JSON: {"read":["sentence 1","sentence 2"],"prompt_en":"prompt in English","prompt_pa":"same prompt in Punjabi (Gurmukhi)"}`,
+   write:`Create 1 NEW writing task for level ${lv} on the topic "${topic}", realistic for life in Canada and similar to TEF/TCF Canada writing tasks. Return ONLY JSON: {"en":"task in English","pa":"same task in Punjabi (Gurmukhi)","minW":${MINW[lv]}}`}[skill];
+  try{const d=await askJSON(BASE(lv)+"\n\n"+ask,"default");V.gen[skill]={d,id}}catch(e){V.gen[skill]={err:1}}
+  render();
+}
+
+/* feedback calls */
+async function getFeedback(key,prompt,lv,skill,unit,part,task){
+  V.fb[key]={loading:true};render();
+  try{const d=await askJSON(BASE(lv)+"\n\n"+prompt+"\n\n"+FB_SCHEMA,"default");
+    V.fb[key]={data:d};addMistakes(d.mistakes);
+    attempt(skill,lv,Number(d.score)||0,unit,task);
+    if(part)markPart(unit,part);
+  }catch(e){V.fb[key]={err:1,msg:lastErr}}
+  render();
+}
+function fbSpeak(key,unit,promptOverride){
+  const u=UBY[unit]||curUnit();const ans=(V.drafts[key]||"").trim();if(!ans)return;
+  const task=promptOverride||u.P[0];
+  if(!AI){attempt("speak",u.lv,null,u.id,"prompt");if(!key.startsWith("G"))markPart(u.id,"speak");render();return}
+  getFeedback(key,`Task type: spoken response. Task: "${task}"\n${spokenNote(key)}\nLearner's answer: """${ans}"""\nEvaluate grammar, vocabulary, pronunciation, sentence structure, task completion and how well the answer is organized.`,u.lv,"speak",u.id,key.startsWith("G")?null:"speak","prompt");
+}
+function fbExam(key,eid){
+  const e=EXAM.find(x=>x.id===eid);const ans=(V.drafts[key]||"").trim();if(!ans)return;
+  if(!AI){attempt("speak","B1",null,"","prompt");render();return}
+  getFeedback(key,`Task type: ${e.n} speaking task (${e.t[0]}). Evaluate it as a ${e.n} examiner would and estimate the CLB level.\n${spokenNote(key)}\nLearner's answer: """${ans}"""\nEvaluate grammar, vocabulary range, pronunciation, coherence, task completion and fluency.`,"B1","speak","","","prompt");
+}
+function fbWrite(key,unit,task){
+  const u=UBY[unit]||curUnit();const ans=(V.drafts[key]||"").trim();if(!ans)return;
+  if(!AI){attempt("write",u.lv,null,u.id);if(!key.startsWith("G"))markPart(u.id,"write");render();return}
+  getFeedback(key,`Task type: written task. Task: "${task}"\nThe answer was typed, so set pronunciation and fluency to null. Evaluate grammar, vocabulary, spelling and accents, sentence structure, register, organization and task completion (target about ${u.W?u.W[2]:MINW[u.lv]} words; the learner wrote ${wc(ans)}).\nLearner's text: """${ans}"""`,u.lv,"write",u.id,key.startsWith("G")?null:"write","write");
+}
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g," ").replace(/[^a-z0-9 -]/g," ").split(/[\s-]+/).filter(Boolean);
+function checkRead(key,sent,unit,lv){
+  const said=(V.drafts[key]||"").trim();if(!said)return;
+  const orig=sent.split(/\s+/);const A=[];orig.forEach((w,i)=>norm(w).forEach(n=>A.push([n,i])));
+  const B=norm(said);const n=A.length,m=B.length;
+  const dp=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=A[i][0]===B[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+  const hit=new Set();let i=0,j=0;while(i<n&&j<m){if(A[i][0]===B[j]){hit.add(i);i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
+  const missW=new Set();A.forEach((x,ix)=>{if(!hit.has(ix))missW.add(x[1])});
+  const p=n?Math.round(100*dp[0][0]/Math.max(n,m)):0;
+  V.res[key]={p,html:orig.map((w,ix)=>missW.has(ix)?`<span class="miss">${esc(w)}</span>`:esc(w)).join(" ")};
+  attempt("speak",lv||S.level,p,unit,"shadow");
+  if(unit&&UBY[unit]&&UBY[unit].S.every((s,ix)=>V.res["S:"+unit+":"+ix]))markPart(unit,"speak");
+  if(AI){getFeedback(key,`Task type: read-aloud. Target sentence: "${sent}"\n${spokenNote(key)||""}\nWhat the speech recognizer heard: """${said}"""\nFocus on pronunciation: compare the transcript with the target; words heard differently or missing show likely pronunciation problems (nasal vowels, silent endings, liaison, the French r and u, é vs è). For each, name the sound and give a short tip. Score mainly on pronunciation and fluency. "corrected" must be the target sentence.`,lv||S.level,"speak",unit,null,"shadow-ai").then(()=>{
+    // the AI feedback added a second attempt; keep only the objective read-aloud score
+    const ix=S.att.map(a=>a[1]).lastIndexOf("speak");if(ix>=0&&V.fb[key]&&V.fb[key].data){S.att.splice(ix,1);save();render()}})}
+  else render();
+}
+
+/* tutor */
+function startChat(id){
+  const sc=SCEN[id]||SCEN.free;V.chat={id,msgs:[{who:"t",fr:sc.start[0],en:sc.start[1],pa:sc.start[2]}]};
+  location.hash="#tutor";render();
+}
+function vTutor(){
+  if(!V.chat)V.chat={id:"free",msgs:[{who:"t",fr:SCEN.free.start[0],en:SCEN.free.start[1],pa:SCEN.free.start[2]}]};
+  const c=V.chat;const k="chat";const mic=SR&&!micDenied;
+  return `${head(t("tutor"),t("tutorIntro"))}${aiNote()}
+  <p class="small mut"${pcls()}>${t("scen")}</p>
+  <div class="chips" style="margin-top:0">${Object.keys(SCEN).map(id=>`<button class="chip${c.id===id?" on":""}" data-act="startChat" data-v="${id}"${pcls()}>${esc(L(SCEN[id].t))}</button>`).join("")}</div>
+  <div class="chat" id="chatlog">${c.msgs.map((m,i)=>m.who==="t"?`<div class="msg t"><p class="fr" lang="fr" style="margin:0 0 6px">${esc(m.fr)}</p><div class="row">${playBtns(m.fr)}<button class="ghost" data-act="show" data-k="tr${i}">${t("translation")}</button></div>${V.show["tr"+i]?`<p class="small" style="margin-top:8px"${pcls()}>${esc(S.ui==="pa"?m.pa:m.en)}</p>`:""}${m.ans?`<p style="margin-top:8px"${pcls()}><b>${esc(S.ui==="pa"?m.ans_pa:m.ans)}</b></p>`:""}</div>`:
+   `<div class="msg me"><p lang="fr" style="margin:0">${esc(m.text)}</p>${m.fb?`<details class="fbx" style="margin-top:6px;background:var(--bg);border-radius:10px;padding:0 10px"><summary${pcls()}>${esc(t("corrN",{n:(m.fb.mistakes||[]).length}))}${m.fb.score!=null?" · "+esc(t("score"))+" "+esc(m.fb.score):""}</summary>${(m.fb.mistakes||[]).length?`<ul class="mis">${m.fb.mistakes.map(x=>`<li><span class="tag">${esc(t("ty_"+x.type))}</span><s lang="fr">${esc(x.wrong)}</s> → <ins lang="fr">${esc(x.right)}</ins><br><span${pcls()}>${esc(S.ui==="pa"?x.why_pa:x.why_en)}</span>${x.example?`<br><i lang="fr">${esc(x.example)}</i>`:""}</li>`).join("")}</ul>`:`<p${pcls()}>${t("noMistakes")}</p>`}${(S.ui==="pa"?m.fb.tip_pa:m.fb.tip_en)?`<p class="small"${pcls()}>${esc(S.ui==="pa"?m.fb.tip_pa:m.fb.tip_en)}</p>`:""}</details>`:m.pending?`<p class="small" style="margin:6px 0 0;opacity:.85"${pcls()}>${t("thinking")}</p>`:m.err?`<p class="small" style="margin:6px 0 0"${pcls()}>${t("aiErr")}</p>`:""}</div>`).join("")}</div>
+  <div class="card"><textarea id="ta-${k}" data-k="${k}" lang="fr" placeholder="${esc(t("typeMsg"))}" style="min-height:80px">${esc(V.drafts[k]||"")}</textarea><p class="live" id="pt-${k}"></p>
+  <div class="row">${mic?`<button class="rec${micKey===k?" on":""}" data-act="mic" data-k="${k}">${MIC}${micKey===k?t("stopBtn"):t("speakBtn")}</button>`:""}<button data-act="send" ${V.busy.chat||!AI?"disabled":""}>${t("send")}</button><button class="ghost" data-act="startChat" data-v="${c.id}">${t("newChat")}</button>
+  <label class="row small" style="gap:6px"><input type="checkbox" id="autoplay" ${S.auto?"checked":""} style="width:22px;height:22px"><span${pcls()}>${t("autoPlay")}</span></label></div>
+  <p class="small mut"${pcls()}>${mic?t("micHint"):(SR?t("noMic"):t("noSR"))}</p></div>`;
+}
+async function sendChat(){
+  const k="chat";const text=(V.drafts[k]||"").trim();if(!text||!AI||V.busy.chat)return;
+  const spoken=!!V.dur[k];const dur=V.dur[k];
+  const c=V.chat;const sc=SCEN[c.id]||SCEN.free;const me={who:"me",text,pending:true};c.msgs.push(me);V.drafts[k]="";V.dur[k]=0;V.busy.chat=true;render();
+  const hist=c.msgs.slice(-14,-1).map(m=>m.who==="t"?"TUTOR: "+m.fr:"LEARNER: "+m.text).join("\n");
+  const prompt=BASE(S.level)+`\n\nYou are role-playing as ${sc.role}. Stay in role, speak only French in your reply, and adapt your French to level ${S.level} (short, clear sentences for A1 and A2). Keep the conversation going, usually ending with a question, unless the role says otherwise.
+${spoken?`The learner's last message was SPOKEN and transcribed by speech recognition (${Math.round(dur)} seconds): ignore punctuation and capitals, and report likely mis-hearings as pronunciation issues.`:"The learner's last message was typed."}
+If the learner asks a question about French in English or Punjabi, answer it clearly in "ans_en" and "ans_pa", then continue the role-play in "reply". Otherwise leave those empty.
+Conversation so far:\n${hist}\nLEARNER (latest): ${text}\n
+Return ONLY JSON: {"reply":"your in-role French reply, 1 to 3 sentences","reply_en":"English translation","reply_pa":"Punjabi translation (Gurmukhi)","score":0-100 for the learner's latest message at their level,"mistakes":[{"type":"grammar|vocabulary|spelling|pronunciation|structure","wrong":"","right":"","why_en":"under 25 words","why_pa":"same in Punjabi","example":"short French example"}],"tip_en":"one short improvement tip","tip_pa":"same in Punjabi","ans_en":"","ans_pa":""}. At most 4 mistakes; ignore tiny typos in typed chat unless they change meaning.`;
+  try{const d=await askJSON(prompt,"default");me.pending=false;me.fb={score:d.score,mistakes:Array.isArray(d.mistakes)?d.mistakes:[],tip_en:d.tip_en,tip_pa:d.tip_pa};
+    c.msgs.push({who:"t",fr:String(d.reply||""),en:d.reply_en,pa:d.reply_pa,ans:d.ans_en,ans_pa:d.ans_pa});
+    addMistakes(me.fb.mistakes);attempt(spoken?"speak":"write",S.level,Number(d.score)||0,"","tutor");
+    if(S.auto&&d.reply)sayFr(String(d.reply),1);
+  }catch(e){me.pending=false;me.err=true}
+  V.busy.chat=false;render();
+  const log=document.getElementById("chatlog");if(log&&log.lastElementChild)log.lastElementChild.scrollIntoView({block:"nearest"});
+}
+
+/* progress */
+function vProgress(){
+  bump("review");save();
+  const rs=Object.fromEntries(SKILLS.map(s=>[s,readiness(s)]));const ov=Math.round(SKILLS.reduce((a,s)=>a+rs[s],0)/4);
+  const done=U.filter(u=>unitParts(u.id)===4).length;
+  const wk=Date.now()-7*864e5;const r7=S.att.filter(a=>a[0]>=wk&&a[3]>=0);const avg=r7.length?Math.round(r7.reduce((s,a)=>s+a[3],0)/r7.length):"–";
+  const weak=SKILLS.slice().sort((a,b)=>rs[a]-rs[b])[0];
+  const mt=Object.entries(S.mis).sort((a,b)=>b[1]-a[1]);const maxM=mt.length?mt[0][1]:1;
+  return `${head(t("progress"))}
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))">
+   <div class="card"><p class="small mut"${pcls()}>${t("readiness")}</p><p class="big">${ov}</p><p class="small"${pcls()}>${t("estCLB")} ${esc(clbOf(ov))}</p></div>
+   <div class="card"><p class="small mut"${pcls()}>${t("lessonsDone")}</p><p class="big">${done}<span class="small mut"> / ${U.length}</span></p></div>
+   <div class="card"><p class="small mut"${pcls()}>${t("attempts")}</p><p class="big">${S.att.length}</p></div>
+   <div class="card"><p class="small mut"${pcls()}>${t("avg7")}</p><p class="big">${avg}</p></div>
+   <div class="card"><p class="small mut"${pcls()}>${t("streak")}</p><p class="big">${streak()}</p></div>
+  </div>
+  <h2${pcls()}>${t("readiness")}</h2>
+  <div class="card"><div class="bars">${SKILLS.map(s=>`<div class="brow"><b${pcls()}>${t("sk_"+s)}</b><div class="track"><div class="fill" style="width:${rs[s]}%;background:${SKC[s]}"></div><div class="goal" title="80"></div></div><span><b>${rs[s]}</b></span></div><p class="small mut" style="margin:-6px 0 0 calc(7.5em + 10px)"${pcls()}>${t("estCLB")} ${esc(clbOf(rs[s]))}</p>`).join("")}</div>
+  <p class="small mut" style="margin-top:14px"${pcls()}>${t("readinessNote")}</p></div>
+  <h2${pcls()}>${t("focus")}</h2>
+  <div class="card">${S.att.length?`<p${pcls()}><b>${esc(t("weakSkill",{s:t("sk_"+weak)}))}</b>. ${esc(L(STIPS[weak]))}</p>${mt.length?`<p${pcls()}><b>${esc(t("weakMis",{m:t("ty_"+mt[0][0])}))}</b>. ${esc(L(MTIPS[mt[0][0]]))}</p>`:""}<a class="btn" href="#${weak}">${t("go")}</a>`:`<p${pcls()}>${t("mkNone")}</p>`}</div>
+  <h2${pcls()}>${t("trend")}</h2>
+  <div class="card"><svg id="trend" width="100%" height="240" role="img" aria-label="${esc(t("trend"))}"></svg></div>
+  <h2${pcls()}>${t("recurring")}</h2>
+  <div class="card">${mt.length?`<div class="bars">${mt.map(([k,v])=>`<div class="brow"><b${pcls()}>${t("ty_"+k)}</b><div class="track"><div class="fill" style="width:${Math.round(100*v/maxM)}%;background:var(--red)"></div></div><span><b>${v}</b></span></div>`).join("")}</div>`:`<p${pcls()}>${t("mkNone")}</p>`}</div>
+  ${S.mlog.length?`<h2${pcls()}>${t("recent")}</h2><ul class="mis">${S.mlog.slice(0,15).map(m=>`<li><span class="tag">${esc(t("ty_"+m.type))}</span><s lang="fr">${esc(m.wrong)}</s> → <ins lang="fr">${esc(m.right)}</ins><br><span${pcls()}>${esc(S.ui==="pa"?m.pa:m.en)}</span>${m.ex?`<br><i lang="fr">${esc(m.ex)}</i>`:""}<br><span class="small mut">${esc(new Date(m.t).toLocaleDateString())}</span></li>`).join("")}</ul>`:""}
+  <h2${pcls()}>${t("byLevel")}</h2>
+  <div class="card"><div class="bars">${LEVELS.map(l=>{const us=U.filter(u=>u.lv===l);const d=us.reduce((s,u)=>s+unitParts(u.id),0);const tot=us.length*4;return `<div class="brow"><b>${l}</b><div class="track"><div class="fill" style="width:${Math.round(100*d/tot)}%;background:var(--blue)"></div></div><span>${Math.round(100*d/tot)}%</span></div>`}).join("")}</div></div>
+  <p style="margin-top:24px"><button class="ghost" data-act="reset">${t("reset")}</button></p>
+  <p class="small mut" id="savedline"></p>`;
+}
+function drawTrend(){
+  const svg=document.getElementById("trend");if(!svg)return;
+  const W=svg.clientWidth||600,H=240,pl=34,pr=90,pt=14,pb=28;
+  const days=[];const d0=new Date();d0.setDate(d0.getDate()-27);for(let i=0;i<28;i++){const d=new Date(d0);d.setDate(d0.getDate()+i);days.push(dstr(d))}
+  const x=i=>pl+(W-pl-pr)*i/27,y=v=>pt+(H-pt-pb)*(1-v/100);
+  let s=[0,50,100].map(v=>`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join("");
+  s+=`<text x="${pl}" y="${H-6}">${esc(days[0].slice(5))}</text><text x="${W-pr}" y="${H-6}" text-anchor="end">${esc(days[27].slice(5))}</text>`;
+  let any=false;const labels=[];
+  for(const sk of SKILLS){
+    const pts=[];days.forEach((ds,i)=>{const a=S.att.filter(z=>z[1]===sk&&z[3]>=0&&dstr(new Date(z[0]))===ds);if(a.length)pts.push([x(i),y(a.reduce((q,z)=>q+z[3],0)/a.length)])});
+    if(!pts.length)continue;any=true;
+    s+=`<polyline fill="none" stroke="${SKC[sk]}" stroke-width="3" stroke-linejoin="round" points="${pts.map(p=>p.join(",")).join(" ")}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${SKC[sk]}"/>`).join("");
+    labels.push([pts[pts.length-1],sk]);
+  }
+  labels.sort((a,b)=>a[0][1]-b[0][1]);let last=-99;
+  for(const [p,sk] of labels){let ly=Math.max(p[1]+4,last+16);last=ly;s+=`<text x="${W-pr+8}" y="${ly}" style="fill:${SKC[sk]};font-weight:700">${esc(t("sk_"+sk))}</text>`}
+  if(!any)s+=`<text x="${W/2}" y="${H/2}" text-anchor="middle">${esc(t("noData"))}</text>`;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
+const ro=new ResizeObserver(()=>drawTrend());
+
+
+/* settings */
+const CMODELS=[["claude-opus-5-5","mOpus"],["claude-sonnet-5-5","mSon"],["claude-haiku-5-5","mHai"]];
+function vSettings(){
+  const g=K.prov==="gemini";const st=V.keyStatus||{};
+  const stat=st.busy?`<p class="note"${pcls()}>${t("testing")}</p>`:st.ok?`<p class="note" style="color:var(--ok)"${pcls()}><b>${t("okKey")}</b></p>`:st.err?`<p class="note" style="color:var(--red)"${pcls()}>${t("badKey")} ${esc(st.err)}</p>`:"";
+  return `${head(t("settings"))}
+  <h2${pcls()}>${t("setAI")}</h2><p class="mut"${pcls()}>${t("setAIhelp")}</p>
+  <div class="row" role="radiogroup">
+   <button class="chip${g?" on":""}" data-act="prov" data-v="gemini" aria-pressed="${g}"${pcls()}>${t("pGem")}</button>
+   <button class="chip${!g?" on":""}" data-act="prov" data-v="claude" aria-pressed="${!g}"${pcls()}>${t("pCl")}</button></div>
+  <div class="card" style="margin-top:12px">
+   <p${pcls()}>${g?t("pGemHelp"):t("pClHelp")}</p>
+   <p${pcls()}><b>${g?t("gemSteps"):t("clSteps")}</b></p>
+   <p><a class="btn ghost" href="${g?"https://aistudio.google.com/apikey":"https://console.anthropic.com/settings/keys"}" target="_blank" rel="noopener">${t("getKey")}</a></p>
+   <label for="keyin" class="small mut"${pcls()}>${t("keyLbl")}</label>
+   <input id="keyin" type="password" autocomplete="off" spellcheck="false" value="${esc(g?K.gkey:K.ckey)}" style="font:inherit;font-size:16px;width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);margin-bottom:10px">
+   ${g?(V.gmodels&&V.gmodels.length?`<label for="gmodel" class="small mut"${pcls()}>${t("model")}</label><select id="gmodel" class="f" style="margin-bottom:10px">${V.gmodels.map(m=>`<option ${m===K.gmodel?"selected":""}>${esc(m)}</option>`).join("")}</select>`:(K.gmodel?`<p class="small mut">${t("model")}: ${esc(K.gmodel)}</p>`:"")):
+   `<label for="cmodel" class="small mut"${pcls()}>${t("model")}</label><select id="cmodel" class="f" style="margin-bottom:6px">${CMODELS.map(m=>`<option value="${m[0]}" ${m[0]===K.cmodel?"selected":""}>${esc(t(m[1]))}</option>`).join("")}</select><p class="small mut"${pcls()}>${t("costNote")}</p>`}
+   <div class="row"><button data-act="saveKey" ${st.busy?"disabled":""}>${t("saveTest")}</button>${(g?K.gkey:K.ckey)?`<button class="ghost" data-act="rmKey">${t("removeKey")}</button>`:""}</div>
+   ${stat}
+  </div>
+  <h2${pcls()}>${t("accent")}</h2>
+  <div class="row"><button class="chip${K.accent==="fr-CA"?" on":""}" data-act="accent" data-v="fr-CA"${pcls()}>${t("acCA")}</button><button class="chip${K.accent==="fr-FR"?" on":""}" data-act="accent" data-v="fr-FR"${pcls()}>${t("acFR")}</button><button class="ghost" data-act="play" data-say="Bonjour ! Je m'appelle Claire et j'habite à Montréal.">${SPK}${t("play")}</button></div>
+  ${SR?"":`<p class="note" style="margin-top:10px"${pcls()}>${t("noSR")}</p>`}
+  <h2${pcls()}>${t("backup")}</h2><p class="mut"${pcls()}>${t("backupHelp")}</p>
+  <div class="row"><button class="ghost" data-act="export">${t("dl")}</button><label class="btn ghost" for="impf"${pcls()}>${t("restore")}</label><input id="impf" type="file" accept="application/json,.json" class="hide"></div>
+  ${V.impMsg?`<p class="note" style="margin-top:10px"${pcls()}>${esc(V.impMsg)}</p>`:""}`;
+}
+async function saveKey(){
+  const el=document.getElementById("keyin");const key=(el?el.value:"").trim();if(!key)return;
+  V.keyStatus={busy:true};render();
+  try{
+    if(K.prov==="gemini"){
+      const names=await listGemini(key);if(!names.length)throw{message:"No Gemini text models are available for this key."};
+      V.gmodels=names;K.gkey=key;if(!names.includes(K.gmodel))K.gmodel=bestGemini(names);saveK();
+      const r=await askJSON('Return ONLY this JSON: {"ok":true}');if(!r||r.ok!==true)throw{message:"Unexpected reply"};
+    }else{
+      K.ckey=key;saveK();
+      const r=await askJSON('Return ONLY this JSON: {"ok":true}',"quick");if(!r||r.ok!==true)throw{message:"Unexpected reply"};
+    }
+    V.keyStatus={ok:1};
+  }catch(e){V.keyStatus={err:(e&&e.message)||lastErr||"error"};if(K.prov==="gemini"&&!V.gmodels)K.gkey="";saveK()}
+  render();
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify({app:"parlons",v:1,data:S},null,1)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="parlons-backup-"+today()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function importData(file){
+  const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j||j.app!=="parlons"||!j.data)throw 0;S=Object.assign(fresh(),j.data);save();V.impMsg=t("restored")}catch(e){V.impMsg=t("badFile")}render()};r.readAsText(file);
+}
+
+/* ---------- router ---------- */
+const VIEWS={today:vToday,learn:vLearn,speak:vSpeak,listen:vListen,read:vRead,write:vWrite,tutor:vTutor,progress:vProgress,settings:vSettings};
+function render(){
+  document.documentElement.lang=S.ui==="pa"?"pa":"en";
+  $("#tagline").textContent=t("tagline");$("#lvl-l").textContent=t("level");$("#lvl").value=S.level;
+  $("#lang-en").setAttribute("aria-pressed",S.ui==="en");$("#lang-pa").setAttribute("aria-pressed",S.ui==="pa");
+  $("#nav").innerHTML=Object.keys(VIEWS).map(k=>`<a href="#${k}"${k===V.view?' aria-current="page"':""}${pcls()}>${t(k)}</a>`).join("");
+  const y=window.scrollY;
+  $("#view").innerHTML=VIEWS[V.view]();
+  window.scrollTo(0,y);
+  setSaved();
+  const tr=document.getElementById("trend");if(tr){ro.disconnect();ro.observe(tr);drawTrend()}
+}
+function route(){const h=location.hash.slice(1);const nv=VIEWS[h]?h:"today";if(nv!==V.view){V.view=nv;render();window.scrollTo(0,0)}else render()}
+window.addEventListener("hashchange",route);
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act,k=b.dataset.k,v=b.dataset.v;
+  if(a==="ui"){S.ui=v;save();render();return}
+  if(a==="play"){sayFr(b.dataset.say,Number(b.dataset.rate)||1);return}
+  if(a==="mic"){micClick(k);return}
+  if(a==="ans"){const q=MQ[k];if(!q||V.ans[k]!=null)return;const i=Number(b.dataset.i);V.ans[k]=i;
+    attempt(q.skill,q.lv,i===q.a?100:0,q.unit,q.skill);
+    if(q.part&&q.unit){const u=UBY[q.unit];const keys=q.part==="listen"?u.L.map((_,j)=>"L:"+u.id+":"+j):u.R[1].map((_,j)=>"R:"+u.id+":"+j);if(keys.every(x=>V.ans[x]!=null))markPart(u.id,q.part)}
+    render();return}
+  if(a==="show"){V.show[k]=!V.show[k];render();return}
+  if(a==="fbl"){V.fbl[k]=v;render();return}
+  if(a==="openUnit"){const u=UBY[b.dataset.u];if(!u)return;S.level=u.lv;V.open=u.id;V.unit=u.id;save();if(location.hash!=="#learn")location.hash="#learn";else render();window.scrollTo(0,0);return}
+  if(a==="closeUnit"){V.open=null;render();return}
+  if(a==="goSkill"){V.unit=b.dataset.u;location.hash="#"+v;return}
+  if(a==="setLevel"){S.level=v;V.open=null;save();render();return}
+  if(a==="tick"){const d=today();S.manual[d]=S.manual[d]||{};const tk=S.day[d]||{};if(tk[k]){render();return}S.manual[d][k]=!S.manual[d][k];const ks=Object.keys(S.manual).sort();while(ks.length>60)delete S.manual[ks.shift()];save();render();return}
+  if(a==="gen"){generate(v);return}
+  if(a==="checkRead"){checkRead(k,b.dataset.s,b.dataset.u,b.dataset.lv);return}
+  if(a==="fbSpeak"){fbSpeak(k,b.dataset.u,b.dataset.prompt);return}
+  if(a==="fbExam"){fbExam(k,v);return}
+  if(a==="fbWrite"){fbWrite(k,b.dataset.u,b.dataset.p);return}
+  if(a==="explain"){explain(k);return}
+  if(a==="startChat"){startChat(v);return}
+  if(a==="send"){sendChat();return}
+  if(a==="reset"){$("#modal").innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="card"><p${pcls()}>${t("resetQ")}</p><div class="row"><button class="rec" data-act="resetYes">${t("yes")}</button><button class="ghost" data-act="resetNo">${t("cancel")}</button></div></div></div>`;return}
+  if(a==="resetYes"){const keep={ui:S.ui,level:"A1"};S=Object.assign(fresh(),keep);V.ans={};V.res={};V.fb={};$("#modal").innerHTML="";save();render();return}
+  if(a==="resetNo"){$("#modal").innerHTML="";return}
+  if(a==="prov"){K.prov=v;saveK();V.keyStatus=null;render();return}
+  if(a==="saveKey"){saveKey();return}
+  if(a==="rmKey"){if(K.prov==="gemini"){K.gkey="";K.gmodel="";V.gmodels=null}else K.ckey="";saveK();V.keyStatus=null;render();return}
+  if(a==="accent"){K.accent=v;saveK();pickVoice();render();return}
+  if(a==="export"){exportData();return}
+});
+document.addEventListener("input",e=>{
+  const el=e.target;
+  if(el.matches("textarea[data-k]")){const k=el.dataset.k;V.drafts[k]=el.value;const w=document.getElementById("wc-"+k);if(w)w.textContent=wc(el.value)+" "+t("words")}
+});
+document.addEventListener("change",e=>{
+  const el=e.target;
+  if(el.id==="lvl"){S.level=el.value;V.open=null;save();render()}
+  else if(el.id==="upick"){V.unit=el.value;render()}
+  else if(el.id==="startd"&&el.value){S.start=el.value;save();render()}
+  else if(el.id==="autoplay"){S.auto=el.checked;save()}
+  else if(el.id==="gmodel"){K.gmodel=el.value;saveK()}
+  else if(el.id==="cmodel"){K.cmodel=el.value;saveK()}
+  else if(el.id==="impf"&&el.files&&el.files[0]){importData(el.files[0])}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)&&e.target.id==="ta-chat"){e.preventDefault();sendChat()}});
+async function explain(k){
+  const u=curUnit();V.res["x:"+k]={loading:true};render();
+  try{const d=await askJSON(BASE(u.lv)+`\n\nFrom this French text, pick the 6 to 10 words or expressions a ${u.lv} learner is least likely to know and explain each. Text: """${u.R[0]}"""\nReturn ONLY JSON: {"words":[{"fr":"word or expression","en":"meaning in English","pa":"meaning in Punjabi (Gurmukhi)"}]}`,"quick");V.res["x:"+k]={words:d.words||[]}}catch(e){V.res["x:"+k]={err:1}}
+  render();
+}
+
+/* ---------- start ---------- */
+route();
+}
+</script>
+</body>
+</html>
